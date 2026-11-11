@@ -6,7 +6,7 @@
 [node name="ArrowManager" type="Node" unique_id=2084076514 node_paths=PackedStringArray("BeatLine")]
 script = ExtResource("1_48uod")
 BeatLine = NodePath("BeatLine")
-ArrowSpeed = 600.0
+ArrowSpeed = 200.0
 
 [node name="BeatLine" parent="." unique_id=1061623683 instance=ExtResource("2_e1w14")]
 position = Vector2(569, 68)

@@ -42,19 +42,19 @@ public partial class BeatKeeper : Node
 	{
 		Instance = this;
 
-        //Sequence setup
-        _nextSequence.Resize(8);
-        for(int i = 0; i < _nextSequence.Count; i++)
-        {
-            _nextSequence[i] = -1;
-        }
-
 		//Soundtrack setup
 		_soundtrack.OnBarStart += GenerateNextSequence;
 		_bpm = _soundtrack.BPM;
 
-		//Setup singletons
-		_arrowManager = ArrowManager.Instance;
+        //Sequence setup
+        _nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure);
+        for (int i = 0; i < _nextSequence.Count; i++)
+        {
+            _nextSequence[i] = -1;
+        }
+
+        //Setup singletons
+        _arrowManager = ArrowManager.Instance;
 
 		//Hook up signals
 		_arrowManager.OnArrowHit += ArrowHit;
@@ -92,10 +92,13 @@ public partial class BeatKeeper : Node
 		SpawnArrows();
     }
 
+	// TODO: Add doubles
+	// Maybe make probability of on beats depending on difficulty
+
     private void SpawnArrows()
     {
 		float[] colorWeights = { .5f, _sequenceNoteCount - 1, .5f };
-        for(int i = 0; i < _nextSequence.Count; i++)
+        for(int i = 0; i < _soundtrack.SubdivisionsPerMeasure; i++)
         {
 			int direction = _nextSequence[i];
             if(direction >= 0)
@@ -114,13 +117,22 @@ public partial class BeatKeeper : Node
 
 	private void ArrowHit(int noteCountIncrement)
 	{
-		_sequenceNoteCount = Math.Clamp(_sequenceNoteCount + noteCountIncrement, 1, _soundtrack.SubdivisionsPerMeasure);
-		_totalCombo++;
+		_sequenceNoteCount = Math.Clamp(_sequenceNoteCount + noteCountIncrement, 1, _soundtrack.MaxSubdivisionsPerMeasure);
+		if (_sequenceNoteCount >= _soundtrack.SubdivisionsPerMeasure)
+		{
+			_soundtrack.ModifySubdivisions(2f);
+		}
+		else
+		{
+            _soundtrack.ModifySubdivisions(.5f);
+        }
+        _nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure);
+        _totalCombo++;
 		_streakCombo++;
 		OnTotalComboUpdated.Invoke(_totalCombo);
 		OnStreakComboUpdated.Invoke(_streakCombo);
-		OnSequenceNoteCountUpdated.Invoke((float)_sequenceNoteCount/(float)_soundtrack.SubdivisionsPerMeasure);
-		GD.Print("difficulty: " + (float)_sequenceNoteCount/(float)_soundtrack.SubdivisionsPerMeasure);
+		OnSequenceNoteCountUpdated.Invoke((float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure);
+		GD.Print("difficulty: " + (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure);
 		GD.Print("arrow hit");
 	}
 

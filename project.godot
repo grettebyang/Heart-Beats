@@ -33,6 +33,10 @@ window/stretch/aspect="expand"
 
 project/assembly_name="Heart Beats"
 
+[editor]
+
+version_control/autoload_on_startup=true
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/hyperate/plugin.cfg")
