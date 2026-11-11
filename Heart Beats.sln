@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Heart Beats", "Heart Beats.csproj", "{77337125-226F-4E4E-9605-D2C5F8A7D9C0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{77337125-226F-4E4E-9605-D2C5F8A7D9C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77337125-226F-4E4E-9605-D2C5F8A7D9C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77337125-226F-4E4E-9605-D2C5F8A7D9C0}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{77337125-226F-4E4E-9605-D2C5F8A7D9C0}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{77337125-226F-4E4E-9605-D2C5F8A7D9C0}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{77337125-226F-4E4E-9605-D2C5F8A7D9C0}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

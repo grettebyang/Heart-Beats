@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://btykdk64o4uus"]
+
+[ext_resource type="Script" uid="uid://cxmvvja5cqbnv" path="res://Rhythm/BeatKeeper.cs" id="1_ywq4o"]
+[ext_resource type="Script" uid="uid://dj5gf0x4rfvu8" path="res://MIDI/MeltyMidiPlayer.cs" id="2_ij08u"]
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_ndlk2"]
+
+[node name="BeatKeeper" type="Node" unique_id=1870136199 node_paths=PackedStringArray("_soundtrack")]
+script = ExtResource("1_ywq4o")
+_soundtrack = NodePath("MidiPlayer")
+
+[node name="MidiPlayer" type="AudioStreamPlayer" parent="." unique_id=244268949]
+stream = SubResource("AudioStreamGenerator_ndlk2")
+script = ExtResource("2_ij08u")
+MidiPath = "res://MIDIFiles/HouseBlend-Drumset.mid"
+SoundFontPath = "res://SoundFonts/gm.sf2"
+Subdivisions = 4
+BPM = 90
+BeatsPerMeasure = 2
+_totalBars = 92

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://85oibsx44o5r"]
+
+[ext_resource type="Script" uid="uid://x3vfvg7ww25m" path="res://Rhythm/Arrow.cs" id="1_sjiel"]
+[ext_resource type="Texture2D" uid="uid://dsrr3q441spvm" path="res://Images/Arrows/LeftArrow.png" id="2_856h3"]
+[ext_resource type="Texture2D" uid="uid://d2dbexbqg3nkg" path="res://Images/Arrows/DownArrow.png" id="3_qbv8w"]
+[ext_resource type="Texture2D" uid="uid://bxv6qan44jw1g" path="res://Images/Arrows/UpArrow.png" id="4_5x26j"]
+[ext_resource type="Texture2D" uid="uid://bwun4f4fkr8xw" path="res://Images/Arrows/RightArrow.png" id="5_dpac8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sjiel"]
+size = Vector2(68, 71)
+
+[node name="Arrow" type="Area2D" unique_id=767457603 node_paths=PackedStringArray("Sprite")]
+script = ExtResource("1_sjiel")
+Image = Array[Texture2D]([ExtResource("2_856h3"), ExtResource("3_qbv8w"), ExtResource("4_5x26j"), ExtResource("5_dpac8")])
+ImageColor = PackedColorArray(0.25882354, 0.49411765, 0, 1, 0.12156863, 0.38039216, 0.78039217, 1, 0.65882355, 0.078431375, 0.101960786, 1)
+Sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1552036470]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_sjiel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1292677213]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_856h3")
