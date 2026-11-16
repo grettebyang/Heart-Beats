@@ -54,12 +54,20 @@ public partial class ArrowPool : Node
 		}
 	}
 
+	public void ResetAllArrowsInPool()
+	{
+		foreach(Arrow arrow in Arrows)
+		{
+			arrow.ResetArrow();
+		}
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Instance = this;
 
-		GameStart(64);
+		//GameStart(64);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

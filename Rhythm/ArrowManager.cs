@@ -106,11 +106,35 @@ public partial class ArrowManager : Node
 		}
 	}
 
+	public void ResetAllArrows()
+	{
+		// _arrowPool.ResetAllArrowsInPool();
+		// for(int i = 0; i < _activeArrows; i++)
+		// {
+		// 	int index = _indicesInUse[i];
+		// 	_arrowPool.Arrows[index].ResetArrow();
+		// 	_arrowPool.ReturnArrow(index);
+		// }
+		_arrowPool.FreeArrows();
+		_activeArrows = 0;
+		BeatLine.Reset();
+	}
+
+	public void StartLevel()
+	{
+		if(_arrowPool == null)
+		{
+			_arrowPool = ArrowPool.Instance;
+		}
+		_arrowPool.GameStart(_maxArrows);
+	}
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Instance = this;
 		_arrowPool = ArrowPool.Instance;
+		//_arrowPool.GameStart(_maxArrows);
 		
 		_indicesInUse = new int[_maxArrows];
 

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dj5gf0x4rfvu8" path="res://MIDI/MeltyMidiPlayer.cs" id="2_ij08u"]
 
 [sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_ndlk2"]
+buffer_length = 0.05
 
 [node name="BeatKeeper" type="Node" unique_id=1870136199 node_paths=PackedStringArray("_soundtrack")]
 script = ExtResource("1_ywq4o")
@@ -14,8 +15,9 @@ stream = SubResource("AudioStreamGenerator_ndlk2")
 script = ExtResource("2_ij08u")
 MidiPath = "res://MIDIFiles/HouseBlend-Drumset.mid"
 SoundFontPath = "res://SoundFonts/gm.sf2"
+Speed = 1.655
 Subdivisions = 1
 MaxSubdivisions = 4
-BPM = 90
+BPM = 45
 BeatsPerMeasure = 4
-_totalBars = 92
+_totalBars = 23

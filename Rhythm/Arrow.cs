@@ -34,6 +34,7 @@ public partial class Arrow : Area2D
 	public bool InBeatWindow = false;
 	public EArrowState State = EArrowState.IDLE;
 	public int Index = -1;
+	private Vector2 _startPosition;
 	
 	private Color _fadeToModulate;
 	private Color _baseModulate;
@@ -44,6 +45,7 @@ public partial class Arrow : Area2D
 		_fadeToModulate = Modulate;
 		_fadeToModulate.A = 0;
 		_baseModulate = Modulate;
+		_startPosition = GlobalPosition;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -51,7 +53,7 @@ public partial class Arrow : Area2D
 	{
 		if(State == EArrowState.FADE)
 		{
-			Modulate = Modulate.Lerp(_fadeToModulate, .2f);
+			Modulate = Modulate.Lerp(_fadeToModulate, 15f * (float)delta);
 			if(Modulate.A <= 0)
 			{
 				State = EArrowState.IDLE;
@@ -83,6 +85,13 @@ public partial class Arrow : Area2D
 		State = EArrowState.IDLE;
 		Visible = false;
 		InBeatWindow = false;
+	}
+
+	public void ResetArrow()
+	{
+		DespawnArrow();
+		Index = -1;
+		GlobalPosition = _startPosition;
 	}
 
 	public void ArrowHit()

@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cici5i608fvcj"]
+
+[ext_resource type="Script" uid="uid://bbby81nbkcn72" path="res://UI/MainMenu.cs" id="1_uahxu"]
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://UI/Themes/HeartBeatsTheme.tres" id="2_b37jj"]
+
+[node name="MainMenu" type="Node2D" unique_id=313350897 node_paths=PackedStringArray("_buttonsList")]
+script = ExtResource("1_uahxu")
+_buttonsList = NodePath("CanvasLayer/Buttons")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1933231127]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1066336658]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_b37jj")
+color = Color(0.7254902, 0.6313726, 1, 1)
+
+[node name="Title" type="Label" parent="CanvasLayer" unique_id=363173778]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -362.0
+offset_top = -321.31
+offset_right = 362.0
+offset_bottom = -185.30951
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.10297442
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_b37jj")
+theme_override_font_sizes/font_size = 102
+text = "Heart Beats"
+
+[node name="Buttons" type="Control" parent="CanvasLayer" unique_id=714486170]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/Buttons" unique_id=488845515]
+layout_mode = 0
+offset_left = 770.0
+offset_top = 467.0
+offset_right = 1406.0
+offset_bottom = 565.0
+rotation = 0.06981317
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../RhythmCalibration")
+focus_neighbor_bottom = NodePath("../RhythmCalibration")
+theme = ExtResource("2_b37jj")
+theme_override_font_sizes/font_size = 48
+text = "Play Game"
+
+[node name="RhythmCalibration" type="Button" parent="CanvasLayer/Buttons" unique_id=1950839484]
+layout_mode = 0
+offset_left = 526.99994
+offset_top = 641.99994
+offset_right = 1163.0
+offset_bottom = 739.99994
+rotation = -0.06806784
+pivot_offset_ratio = Vector2(0.5, 0.5)
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_bottom = NodePath("../PlayButton")
+theme = ExtResource("2_b37jj")
+theme_override_font_sizes/font_size = 48
+text = "Rhythm Calibration"
+
+[connection signal="pressed" from="CanvasLayer/Buttons/PlayButton" to="." method="PlayButtonPressed"]

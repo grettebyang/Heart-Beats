@@ -4,14 +4,24 @@ using System;
 public partial class Hud : Control
 {
 	[Export] private Label BPMLabel;
-	[Export] private Label TotalNotesLabel;
-	[Export] private Label TotalComboLabel;
-	[Export] private Label StreakComboLabel;
-	[Export] private ProgressBar DifficultyBar;
+	[Export] private UICounter TotalNotesLabel;
+	[Export] private UICounter TotalComboLabel;
+	[Export] private UICounter StreakComboLabel;
+	[Export] private DifficultyBar DifficultyBar;
+	[Export] private EndCard EndCard;
+	[Export] private Control GameCard;
+
+	private BeatKeeper beatKeeper;
 
 	public override void _Ready()
 	{
-		BeatKeeper beatKeeper = BeatKeeper.Instance;
+		GameCard.Visible = true;
+		EndCard.Visible = false;
+	}
+
+	private void HookBeatKeeperSignals()
+	{
+		beatKeeper = BeatKeeper.Instance;
 		if(beatKeeper == null)
 		{
 			GD.PrintErr("BeatKeeper does not exist!");
@@ -22,11 +32,29 @@ public partial class Hud : Control
 		beatKeeper.OnStreakComboUpdated += UpdateStreakComboLabel;
 		beatKeeper.OnBPMUpdated += UpdateBPMLabel;
 		beatKeeper.OnSequenceNoteCountUpdated += UpdateDifficultyBar;
+		beatKeeper.OnSongEnded += LevelEnd;
+		UpdateDifficultyBar(beatKeeper.DifficultyLevel);
+		UpdateBPMLabel(beatKeeper.BPM);
+	}
+
+    public override void _Process(double delta)
+    {
+        if(beatKeeper == null)
+		{
+			HookBeatKeeperSignals();
+		}
+    }
+
+	public void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak)
+	{
+		EndCard.ProcessMode = ProcessModeEnum.Always;
+		EndCard.SetEndCardValues(avgBPM, totalCombo, totalNotes, highestStreak);
+		GameCard.Visible = false;
+		EndCard.Visible = true;
 	}
 
 	public override void _ExitTree()
 	{
-		BeatKeeper beatKeeper = BeatKeeper.Instance;
 		if(beatKeeper == null)
 		{
 			GD.PrintErr("BeatKeeper does not exist!");
@@ -46,21 +74,46 @@ public partial class Hud : Control
 
 	private void UpdateTotalNotesLabel(int newTotal)
 	{
-		TotalNotesLabel.Text = newTotal.ToString();
+		TotalNotesLabel.UpdateValue(newTotal);
 	}
 
 	private void UpdateTotalComboLabel(int newTotal)
 	{
-		TotalComboLabel.Text = newTotal.ToString();
+		TotalComboLabel.UpdateValue(newTotal);
 	}
 
 	private void UpdateStreakComboLabel(int newStreak)
 	{
-		StreakComboLabel.Text = newStreak.ToString();
+		if(newStreak > 0)
+		{
+			StreakComboLabel.UpdateAndPulse(newStreak);
+		}
+		else
+		{
+			StreakComboLabel.UpdateValue(newStreak);
+		}
 	}
 
 	private void UpdateDifficultyBar(float newLevel)
 	{
-		DifficultyBar.Value = newLevel;
+		DifficultyBar.UpdateValue((double)newLevel);
+	}
+
+	public void RetryButtonPressed()
+	{
+		beatKeeper.RestartSong();
+		EndCard.Reset();
+
+		//Reset labels
+		StreakComboLabel.Reset();
+		TotalComboLabel.Reset();
+		TotalNotesLabel.Reset();
+		//BPMLabel.Reset();
+		GameCard.Visible = true;
+	}
+
+	public void ReturnButtonPressed()
+	{
+		GameManager.Instance.GameEnd();
 	}
 }

@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://c6fhw0vt0xwcv"]
+
+[ext_resource type="Script" uid="uid://luk37pde3fcp" path="res://UI/UICounter.cs" id="1_h4hbs"]
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://UI/Themes/HeartBeatsTheme.tres" id="2_acppp"]
+
+[node name="EndGameScreen" type="Node2D" unique_id=751105686]
+
+[node name="Control" type="Control" parent="." unique_id=1387916020]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=696863357]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -231.0
+offset_top = -214.0
+offset_right = 231.0
+offset_bottom = 171.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BPM" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=37837686 node_paths=PackedStringArray("_counterLabel")]
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_h4hbs")
+_counterLabel = NodePath("Counter")
+
+[node name="BPM" type="Label" parent="Control/VBoxContainer/BPM" unique_id=1795042811]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "Average BPM: "
+
+[node name="Counter" type="Label" parent="Control/VBoxContainer/BPM" unique_id=474589882]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "90"
+
+[node name="TotalNotes" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1558272300 node_paths=PackedStringArray("_counterLabel")]
+visible = false
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_h4hbs")
+_counterLabel = NodePath("../TotalCombo/TotalNotesCounter")
+
+[node name="TotalNotes" type="Label" parent="Control/VBoxContainer/TotalNotes" unique_id=1966647402]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "Total Notes: "
+
+[node name="TotalCombo" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=935978560 node_paths=PackedStringArray("_counterLabel")]
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_h4hbs")
+_counterLabel = NodePath("TotalComboCounter")
+
+[node name="TotalCombo" type="Label" parent="Control/VBoxContainer/TotalCombo" unique_id=777422111]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "Total Combo: "
+
+[node name="TotalComboCounter" type="Label" parent="Control/VBoxContainer/TotalCombo" unique_id=1037504955]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="Slash" type="Label" parent="Control/VBoxContainer/TotalCombo" unique_id=94662644]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "/"
+
+[node name="TotalNotesCounter" type="Label" parent="Control/VBoxContainer/TotalCombo" unique_id=684991137]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="StreakCombo" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=172645082 node_paths=PackedStringArray("_counterLabel")]
+layout_mode = 2
+alignment = 1
+script = ExtResource("1_h4hbs")
+_counterLabel = NodePath("Counter")
+
+[node name="StreakCombo" type="Label" parent="Control/VBoxContainer/StreakCombo" unique_id=454599411]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "Highest Streak: "
+
+[node name="Counter" type="Label" parent="Control/VBoxContainer/StreakCombo" unique_id=2112443742]
+layout_mode = 2
+theme = ExtResource("2_acppp")
+theme_override_font_sizes/font_size = 50
+text = "0"

@@ -8,6 +8,20 @@ using Godot.Collections;
 using System.Collections.Generic;
 
 public delegate void Notify();
+public delegate void NotifySpawnArrows(float timePassed);
+
+public struct SoundtrackStartingValues
+{
+	public SoundtrackStartingValues(int subdivisions, int bpm, int beatsPerMeasure)
+	{
+		Subdivisions = subdivisions;
+		BPM = bpm;
+		BeatsPerMeasure = beatsPerMeasure;
+	}
+	public int Subdivisions;
+	public int BPM;
+	public int BeatsPerMeasure;
+}
 
 public partial class MeltyMidiPlayer : AudioStreamPlayer
 {
@@ -25,7 +39,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 	private const int SampleRate = 44100;
 
 	//Signals
-	public event Notify OnBarStart;
+	public event NotifySpawnArrows OnBarStart;
 
 	//Metronome
 	[Export]
@@ -50,9 +64,22 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 	private int _curBeat = 1;
 	[Export] private int _totalBars;
 	private float _barDuration;
+	public bool BeatChanged;
 
-	public void Reset()
+	private SoundtrackStartingValues _startingValues;
+
+	private void Reset()
 	{
+		Subdivisions = _startingValues.Subdivisions;
+		BPM = _startingValues.BPM;
+		BeatsPerMeasure = _startingValues.BeatsPerMeasure;
+
+		SubdividedBPM = Subdivisions * BPM;
+		SubdivisionsPerMeasure = Subdivisions * BeatsPerMeasure;
+		BeatDuration = 60f / SubdividedBPM;
+		_barDuration = BeatDuration * SubdivisionsPerMeasure;
+		MaxSubdivisionsPerMeasure = MaxSubdivisions * BeatsPerMeasure;
+		
 		_curPlaybackPosition = 0;
 		_calibratedPlaybackPosition = (_audioCalibrationOffset + _trackLength) % _trackLength;
 		MetronomeDelta = 0;
@@ -69,10 +96,15 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 			_curBeat = 1;
 		}
 		_curBar = 0;
-		_lastBarTimeStamp = _trackLength - SubdivisionsPerMeasure * BeatDuration;
+		_lastBarTimeStamp = 0;
 	}
 
 	public override void _Ready()
+	{
+		_startingValues = new SoundtrackStartingValues(Subdivisions, BPM, BeatsPerMeasure);
+	}
+	
+	public void RestartTrack()
 	{
 		// 1. Convert Godot global paths to standard OS paths so standard C# File systems can read them
 		string absoluteSf2Path = ProjectSettings.GlobalizePath(SoundFontPath);
@@ -94,42 +126,55 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 		_trackLength = (float)midiFile.Length.TotalSeconds;
 		_sequencer.Play(midiFile, loop: false);
 
+		Reset();
+
 		// 4. Get the Godot playback handle and start the audio
 		_sequencer.Speed = Speed;
 		Play(); // Starts the AudioStreamPlayer execution
 		_playback = (AudioStreamGeneratorPlayback)GetStreamPlayback();
-
-		SubdividedBPM = Subdivisions * BPM;
-		SubdivisionsPerMeasure = Subdivisions * BeatsPerMeasure;
-		BeatDuration = 60f / SubdividedBPM;
-		_barDuration = BeatDuration * SubdivisionsPerMeasure;
-		MaxSubdivisionsPerMeasure = MaxSubdivisions * BeatsPerMeasure;
 	}
 
 	public override void _Process(double delta)
 	{
 	}
 
-	// MidiPlayer needs BeatKeeper to manually call this update function in order for it to play, to ensure metDelta is always up to date
-	public void UpdateSoundtrack()
+	private float GetOutputLatency()
+	{
+		int capacityFrames = (int)(((AudioStreamGenerator)Stream).BufferLength * SampleRate);
+		int avaiableSpaceFrames = _playback.GetFramesAvailable();
+		int bufferedFrames = Math.Max(0, capacityFrames - avaiableSpaceFrames);
+
+		double bufferedSeconds = ((double)bufferedFrames / SampleRate) * _sequencer.Speed;
+
+		double mixAndHardwareOffset = AudioServer.GetOutputLatency() - AudioServer.GetTimeSinceLastMix();
+
+		return (float)(bufferedSeconds + mixAndHardwareOffset);
+	}
+
+	public void PlaySoundtrack()
 	{
 		if (_playback == null || _sequencer == null) return;
 		_sequencer.Speed = Speed;
 		FillAudioBuffer();
+	}
 
+	// MidiPlayer needs BeatKeeper to manually call this update function in order for it to play, to ensure metDelta is always up to date
+	public void UpdateSoundtrack()
+	{
 		//Time tracking
-		
 		MetronomeDelta = _calibratedPlaybackPosition;
-		_curPlaybackPosition = (float)_sequencer.Position.TotalSeconds;
+		_curPlaybackPosition = Math.Max(0.0f, (float)_sequencer.Position.TotalSeconds - GetOutputLatency());
 		_calibratedPlaybackPosition = ((_curPlaybackPosition + _audioCalibrationOffset) + _trackLength) % _trackLength;
 		MetronomeDelta = _calibratedPlaybackPosition - MetronomeDelta;
 
 		float timeInThisBar = _calibratedPlaybackPosition - _lastBarTimeStamp;
+		int prevBeat = _curBeat;
 		_curBeat = ((int)Math.Floor(timeInThisBar / BeatDuration) % SubdivisionsPerMeasure) + 1;
+		BeatChanged = _curBeat != prevBeat && (Subdivisions == 1 || _curBeat % Subdivisions == 1);
 
 		//GD.Print("current playback position: " + _curPlaybackPosition);
 		//GD.Print("track length: " + _trackLength);
-		//GD.Print("current bar: " + _curBar);
+		//GD.Print("current beat: " + _curBeat);
 
 		if(timeInThisBar >= _barDuration)
 		{
@@ -138,7 +183,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 			// if it's the end of the song, don't trigger event to generate new sequence
 			if(_curBar < _totalBars - 1)
 			{
-				OnBarStart.Invoke();
+				OnBarStart.Invoke(timeInThisBar - _barDuration);
 			}
 		}
 	}
@@ -174,9 +219,14 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	public void ModifySubdivisions(float multiplier)
 	{
-		Subdivisions = (int)Math.Ceiling((float)Subdivisions * multiplier);
+		Subdivisions = Math.Clamp((int)Math.Ceiling((float)Subdivisions * multiplier), 1, MaxSubdivisions);
 		SubdividedBPM = Subdivisions * BPM;
 		SubdivisionsPerMeasure = Subdivisions * BeatsPerMeasure;
 		BeatDuration = 60f / SubdividedBPM;
+	}
+
+	public bool HasSongEnded()
+	{
+		return _sequencer.EndOfSequence;
 	}
 }

@@ -1,0 +1,12 @@
+[gd_resource type="Theme" format=3 uid="uid://c8jpy7oa5ghqa"]
+
+[ext_resource type="FontFile" uid="uid://bn0fgpqorh0dh" path="res://UI/Fonts/Bungee-Regular.ttf" id="1_3as4o"]
+
+[resource]
+default_font = ExtResource("1_3as4o")
+/colors/BackgroundColor1 = Color(0.726064, 0.6314706, 1, 1)
+/colors/BackgroundColor2 = Color(1, 0.74509805, 0.49019608, 1)
+/colors/BackgroundColor3 = Color(1, 0.30980393, 0.3137255, 1)
+/colors/BackgroundColor4 = Color(0.3019608, 0.30980393, 1, 1)
+/colors/BackgroundColor5 = Color(0.5095461, 0.86676735, 0.47865683, 1)
+/font_sizes/FontSize = 39

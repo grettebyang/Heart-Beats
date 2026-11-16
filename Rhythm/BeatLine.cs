@@ -19,10 +19,7 @@ public partial class BeatLine : Area2D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		for(int i = 0; i < 4; i++)
-		{
-			QueuedArrows[i] = new Queue<int>();
-		}
+		Reset();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -30,13 +27,21 @@ public partial class BeatLine : Area2D
 	{
 	}
 
+	public void Reset()
+	{
+		for(int i = 0; i < 4; i++)
+		{
+			QueuedArrows[i] = new Queue<int>();
+		}
+	}
+
 	public int GetArrowInBeatWindow(int direction)
 	{
-		GD.Print("queued arrows: " + QueuedArrows[direction].Count);
+		//GD.Print("queued arrows: " + QueuedArrows[direction].Count);
 		if(QueuedArrows[direction].Count > 0)
 		{
 			int index = QueuedArrows[direction].Dequeue();
-			GD.Print("dequeue arrow " + index);
+			//GD.Print("dequeue arrow " + index);
 			return index;
 		}
 		return -1;
@@ -50,7 +55,7 @@ public partial class BeatLine : Area2D
 			((Arrow)area).InBeatWindow = true;
 
 			QueuedArrows[(int)arrow.ArrowDirection].Enqueue(arrow.Index);
-			GD.Print("enqueue " + arrow.Index);
+			//GD.Print("enqueue " + arrow.Index);
 		}
 	}
 
@@ -65,7 +70,7 @@ public partial class BeatLine : Area2D
 				((Arrow)area).InBeatWindow = false;
 				QueuedArrows[(int)arrow.ArrowDirection].Dequeue();
 				OnArrowExited.Invoke(arrow.Index);
-				GD.Print("dequeue arrow " + arrow.Index);
+				//GD.Print("dequeue arrow " + arrow.Index);
 			}
 		}
 	}

@@ -3,9 +3,11 @@ using System;
 using Godot.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Microsoft.VisualBasic.FileIO;
 
 public delegate void UpdateUICounter(int value);
 public delegate void UpdateUIProgressBar(float value);
+public delegate void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak);
 
 public partial class BeatKeeper : Node
 {
@@ -23,7 +25,12 @@ public partial class BeatKeeper : Node
 	private int _totalNotes = 0;
 	private int _totalCombo = 0;
 	private int _streakCombo = 0;
-	private int _bpm; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
+	private int _hightestStreak = 0;
+	private int _averageBPM;
+	public int BPM; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
+	private int _noteIncrementMultiplier = 1;
+	public float DifficultyLevel;
+	public bool Rolling = false;
 
 
 	// Signals
@@ -32,73 +39,147 @@ public partial class BeatKeeper : Node
 	public event UpdateUICounter OnStreakComboUpdated;
 	public event UpdateUICounter OnBPMUpdated;
 	public event UpdateUIProgressBar OnSequenceNoteCountUpdated;
+	public event Notify OnBeat;
+	public event LevelEnd OnSongEnded;
 
 
 	// Arrow manager
-	private ArrowManager _arrowManager;
+	[Export] private ArrowManager _arrowManager;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		Instance = this;
 
-		//Soundtrack setup
-		_soundtrack.OnBarStart += GenerateNextSequence;
-		_bpm = _soundtrack.BPM;
-
-        //Sequence setup
-        _nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure);
-        for (int i = 0; i < _nextSequence.Count; i++)
-        {
-            _nextSequence[i] = -1;
-        }
-
         //Setup singletons
-        _arrowManager = ArrowManager.Instance;
+        //_arrowManager = ArrowManager.Instance;
+		_soundtrack.OnBarStart += GenerateNextSequence;
 
 		//Hook up signals
 		_arrowManager.OnArrowHit += ArrowHit;
 		_arrowManager.OnArrowMiss += ArrowMiss;
+
+		StartSong();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		_soundtrack.PlaySoundtrack();
+		if(!Rolling)
+		{
+			return;
+		}
 		_soundtrack.UpdateSoundtrack();
+		if(_soundtrack.BeatChanged)
+		{
+			OnBeat.Invoke();
+		}
+		if(_soundtrack.HasSongEnded())
+		{
+			OnSongEnded.Invoke(_averageBPM, _totalCombo, _totalNotes, _hightestStreak);
+			_arrowManager.ResetAllArrows();
+			Rolling = false;
+		}
 		_arrowManager.UpdateActiveArrows(_soundtrack.MetronomeDelta);
 	}
 
-    private void GenerateNextSequence()
+	public void ResetValues()
+	{
+		_totalNotes = 0;
+		_totalCombo = 0;
+		_streakCombo = 0;
+		_hightestStreak = 0;
+		_noteIncrementMultiplier = 1;
+	}
+
+	public void RestartSong()
+	{
+		StartSong();
+		OnSequenceNoteCountUpdated?.Invoke(DifficultyLevel);
+	}
+
+	public void StartSong()
+	{
+		_arrowManager.StartLevel();
+		ResetValues();
+
+		//Soundtrack setup
+		_soundtrack.RestartTrack();
+		BPM = _soundtrack.BPM;
+		_sequenceNoteCount = _soundtrack.BeatsPerMeasure;
+		DifficultyLevel = (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure;
+
+        //Sequence setup
+        _nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure * 2);
+        for (int i = 0; i < _nextSequence.Count; i++)
+        {
+            _nextSequence[i] = -1;
+        }
+
+		Rolling = true;
+	}
+
+    private void GenerateNextSequence(float timePassed)
     {
+		//GD.Print("generate sequence");
         // Called at the start of bar to generate upcoming bar
-        List<int> sequenceIndexes = new List<int>();
+		int subdivisionsPerMeasure = _soundtrack.SubdivisionsPerMeasure;
+        float[] sequenceIndexes = new float[_nextSequence.Count];
+		float[][] directionWeights = new float[subdivisionsPerMeasure][];
+		float maxWeight = 0;
         for(int i = 0; i < _nextSequence.Count; i++)
         {
-            sequenceIndexes.Add(i);
+			float weight = 1.0f;
+			int subdivisions = 2;
+			while(subdivisions <= _soundtrack.Subdivisions)
+			{
+				if(i % subdivisions == 0)
+				{
+					weight++;
+					if(weight > maxWeight)
+					{
+						maxWeight = weight;
+					}
+					subdivisions *= 2;
+				}
+				else
+				{
+					break;
+				}
+			}
+			if(i < subdivisionsPerMeasure)
+			{
+				directionWeights[i] = new float[]{ 1, 1, 1, 1 };
+			}
+			else // Make doubles only half as common as singles
+			{
+				weight /= 2f;
+			}
+            sequenceIndexes[i] = weight;
             _nextSequence[i] = -1;
         }
 
         // Randomizes positions of beats in sequence
         for(int i = 0; i < _sequenceNoteCount; i++)
         {
-            int beatIndex = RandomGenerator.RandiRange(0, sequenceIndexes.Count - 1);
-            int randomBeatIndex = sequenceIndexes[beatIndex];
-            sequenceIndexes.Remove(beatIndex);
+			int randomBeatIndex = (int)RandomGenerator.RandWeighted(sequenceIndexes);
+            sequenceIndexes[randomBeatIndex] = 0;
 
-            _nextSequence[randomBeatIndex] = RandomGenerator.RandiRange(0, 3);
+			int randomDirectionIndex = randomBeatIndex % _soundtrack.SubdivisionsPerMeasure;
+			int directionIndex = (int)RandomGenerator.RandWeighted(directionWeights[randomDirectionIndex]);
+			directionWeights[randomDirectionIndex][directionIndex] = 0;
+            _nextSequence[randomBeatIndex] = directionIndex;
         }
 
 		//Spawn the arrows
-		SpawnArrows();
+		SpawnArrows(timePassed);
     }
 
-	// TODO: Add doubles
-	// Maybe make probability of on beats depending on difficulty
-
-    private void SpawnArrows()
+    private void SpawnArrows(float timePassed)
     {
-		float[] colorWeights = { .5f, _sequenceNoteCount - 1, .5f };
-        for(int i = 0; i < _soundtrack.SubdivisionsPerMeasure; i++)
+		float[] colorWeights = { DifficultyLevel*.5f + .5f, _sequenceNoteCount - 1, (1 - DifficultyLevel)*.5f + .5f };
+        for(int i = 0; i < _nextSequence.Count; i++)
         {
 			int direction = _nextSequence[i];
             if(direction >= 0)
@@ -109,7 +190,7 @@ public partial class BeatKeeper : Node
 				EArrowColor color = (EArrowColor)RandomGenerator.RandWeighted(colorWeights) - 1;
 				
                 // Spawn the arrow
-				_arrowManager.SpawnArrow((i + _soundtrack.SubdivisionsPerMeasure) * _soundtrack.BeatDuration, direction, color);
+				_arrowManager.SpawnArrow((float)((i % _soundtrack.SubdivisionsPerMeasure) + _soundtrack.SubdivisionsPerMeasure) * _soundtrack.BeatDuration - timePassed, direction, color);
             }
         }
 		OnTotalNotesUpdated.Invoke(_totalNotes);
@@ -117,36 +198,47 @@ public partial class BeatKeeper : Node
 
 	private void ArrowHit(int noteCountIncrement)
 	{
-		_sequenceNoteCount = Math.Clamp(_sequenceNoteCount + noteCountIncrement, 1, _soundtrack.MaxSubdivisionsPerMeasure);
-		if (_sequenceNoteCount >= _soundtrack.SubdivisionsPerMeasure)
+		if(noteCountIncrement != 0)
 		{
-			_soundtrack.ModifySubdivisions(2f);
+			_sequenceNoteCount = Math.Clamp(_sequenceNoteCount + noteCountIncrement * _noteIncrementMultiplier, 1, _soundtrack.MaxSubdivisionsPerMeasure);
+			if (_sequenceNoteCount >= _soundtrack.SubdivisionsPerMeasure && _soundtrack.Subdivisions < _soundtrack.MaxSubdivisions)
+			{
+				_noteIncrementMultiplier++;
+				_soundtrack.ModifySubdivisions(2f);
+				_nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure * 2);
+			}
+			else if(_sequenceNoteCount < _soundtrack.SubdivisionsPerMeasure/2 && _soundtrack.Subdivisions > 1)
+			{
+				_noteIncrementMultiplier--;
+				_soundtrack.ModifySubdivisions(.5f);
+				_nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure * 2);
+			}
 		}
-		else
-		{
-            _soundtrack.ModifySubdivisions(.5f);
-        }
-        _nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure);
         _totalCombo++;
 		_streakCombo++;
-		OnTotalComboUpdated.Invoke(_totalCombo);
-		OnStreakComboUpdated.Invoke(_streakCombo);
-		OnSequenceNoteCountUpdated.Invoke((float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure);
-		GD.Print("difficulty: " + (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure);
-		GD.Print("arrow hit");
+		if(_streakCombo > _hightestStreak)
+		{
+			_hightestStreak = _streakCombo;
+		}
+		OnTotalComboUpdated?.Invoke(_totalCombo);
+		OnStreakComboUpdated?.Invoke(_streakCombo);
+		DifficultyLevel = (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure;
+		OnSequenceNoteCountUpdated?.Invoke(DifficultyLevel);
+		//GD.Print("difficulty: " + (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure);
+		//GD.Print("arrow hit");
 	}
 
 	private void ArrowMiss()
 	{
 		_streakCombo = 0;
 		OnStreakComboUpdated.Invoke(_streakCombo);
-		GD.Print("arrow miss");
+		//GD.Print("arrow miss");
 	}
 
 	private void OnNewBPMReceived(int newBPM)
 	{
-		_bpm = newBPM;
-		_soundtrack.ChangePlaybackSpeedFromBPM(_bpm);
-		OnBPMUpdated.Invoke(_bpm);
+		BPM = newBPM;
+		_soundtrack.ChangePlaybackSpeedFromBPM(BPM);
+		OnBPMUpdated.Invoke(BPM);
 	}
 }
