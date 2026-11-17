@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://c8xo7w8ptphjm"]
+
+[ext_resource type="Script" uid="uid://yjrid20cuaei" path="res://Scripts/Rhythm/RhythmCalibrator.cs" id="1_y8txi"]
+[ext_resource type="Script" uid="uid://dj5gf0x4rfvu8" path="res://Scripts/MIDI/MeltyMidiPlayer.cs" id="2_b70k1"]
+[ext_resource type="Script" uid="uid://hpxf15omwf5l" path="res://Scripts/UI/HUDs/CalibrationHud.cs" id="3_76n36"]
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_b70k1"]
+[ext_resource type="Script" uid="uid://bifu3b80xu1f1" path="res://Scripts/UI/Menus/CalibrationEndCard.cs" id="8_uo1ku"]
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_ndlk2"]
+buffer_length = 0.05
+
+[node name="RhythmCalibration" type="Node2D" unique_id=2043885411]
+
+[node name="BeatKeeper" type="Node" parent="." unique_id=1870136199 node_paths=PackedStringArray("_clicktrack", "_hud")]
+script = ExtResource("1_y8txi")
+_clicktrack = NodePath("MidiPlayer")
+_hud = NodePath("../Hud")
+
+[node name="MidiPlayer" type="AudioStreamPlayer" parent="BeatKeeper" unique_id=244268949]
+stream = SubResource("AudioStreamGenerator_ndlk2")
+script = ExtResource("2_b70k1")
+MidiPath = "res://Assets/MIDIFiles/60BPMClickTrack.mid"
+SoundFontPath = "res://Assets/SoundFonts/gm.sf2"
+Subdivisions = 1
+MaxSubdivisions = 1
+BPM = 120
+BeatsPerMeasure = 8
+_totalBars = 2
+_looping = true
+
+[node name="Hud" type="Control" parent="." unique_id=170940268 node_paths=PackedStringArray("_endCard", "_calibrationLabels", "_latencyLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_76n36")
+_endCard = NodePath("CanvasLayer/EndCard")
+_calibrationLabels = NodePath("CanvasLayer/CalibrationLabels")
+_latencyLabel = NodePath("CanvasLayer/CalibrationLabels/Latency/Counter")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Hud" unique_id=117129123]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Hud/CanvasLayer" unique_id=692195989]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_b70k1")
+color = Color(1, 0.74509805, 0.49019608, 1)
+
+[node name="CalibrationLabels" type="VBoxContainer" parent="Hud/CanvasLayer" unique_id=1842291081]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -359.0
+offset_top = -45.5
+offset_right = 359.0
+offset_bottom = 45.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Instructions" type="HBoxContainer" parent="Hud/CanvasLayer/CalibrationLabels" unique_id=1825351084]
+layout_mode = 2
+alignment = 1
+
+[node name="InstructionsLabel" type="Label" parent="Hud/CanvasLayer/CalibrationLabels/Instructions" unique_id=1471754779]
+layout_mode = 2
+theme = ExtResource("4_b70k1")
+theme_override_font_sizes/font_size = 50
+text = "Volume up!
+Listen...
+Press Up on the tone
+"
+horizontal_alignment = 1
+
+[node name="Latency" type="HBoxContainer" parent="Hud/CanvasLayer/CalibrationLabels" unique_id=1089773492]
+layout_mode = 2
+alignment = 1
+
+[node name="Latency" type="Label" parent="Hud/CanvasLayer/CalibrationLabels/Latency" unique_id=554711610]
+layout_mode = 2
+theme = ExtResource("4_b70k1")
+theme_override_font_sizes/font_size = 50
+text = "Audio Latency: "
+
+[node name="Counter" type="Label" parent="Hud/CanvasLayer/CalibrationLabels/Latency" unique_id=91425352]
+layout_mode = 2
+theme = ExtResource("4_b70k1")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="EndCard" type="VBoxContainer" parent="Hud/CanvasLayer" unique_id=457922643 node_paths=PackedStringArray("_focusButton", "_latencyLabel")]
+process_mode = 4
+visible = false
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.5
+offset_top = -192.75
+offset_right = 264.5
+offset_bottom = 192.75
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_uo1ku")
+_focusButton = NodePath("Return")
+_latencyLabel = NodePath("FinalLatency/Counter")
+
+[node name="FinalLatency" type="HBoxContainer" parent="Hud/CanvasLayer/EndCard" unique_id=903139945]
+layout_mode = 2
+alignment = 1
+
+[node name="FinalLatency" type="Label" parent="Hud/CanvasLayer/EndCard/FinalLatency" unique_id=1443581862]
+layout_mode = 2
+theme = ExtResource("4_b70k1")
+theme_override_font_sizes/font_size = 50
+text = "Audio Latency: "
+
+[node name="Counter" type="Label" parent="Hud/CanvasLayer/EndCard/FinalLatency" unique_id=138455514]
+layout_mode = 2
+theme = ExtResource("4_b70k1")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="Return" type="Button" parent="Hud/CanvasLayer/EndCard" unique_id=378842429]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("4_b70k1")
+theme_override_font_sizes/font_size = 43
+text = "Main Menu"
+
+[connection signal="pressed" from="Hud/CanvasLayer/EndCard/Return" to="BeatKeeper" method="ReturnToMenu"]
+[connection signal="pressed" from="Hud/CanvasLayer/EndCard/Return" to="Hud" method="ReturnButtonPressed"]

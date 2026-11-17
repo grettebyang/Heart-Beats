@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://maqkk8ceybte"]
+
+[ext_resource type="Script" uid="uid://loydvjb7vrv0" path="res://Scripts/Arrows/BeatLine.cs" id="1_kf7yq"]
+[ext_resource type="Texture2D" uid="uid://dsrr3q441spvm" path="res://Assets/ImageFiles/Arrows/LeftArrow.png" id="1_qh30w"]
+[ext_resource type="Texture2D" uid="uid://d2dbexbqg3nkg" path="res://Assets/ImageFiles/Arrows/DownArrow.png" id="2_kf7yq"]
+[ext_resource type="Texture2D" uid="uid://bxv6qan44jw1g" path="res://Assets/ImageFiles/Arrows/UpArrow.png" id="3_t8bv1"]
+[ext_resource type="Texture2D" uid="uid://bwun4f4fkr8xw" path="res://Assets/ImageFiles/Arrows/RightArrow.png" id="4_8x58g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6qtjh"]
+size = Vector2(700, 77)
+
+[node name="BeatLine" type="Area2D" unique_id=1038542524 node_paths=PackedStringArray("Arrows")]
+script = ExtResource("1_kf7yq")
+Arrows = [NodePath("LeftArrow"), NodePath("DownArrow"), NodePath("UpArrow"), NodePath("RightArrow")]
+_upScale = Vector2(1.2, 1.2)
+_baseScale = Vector2(1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=896547059]
+shape = SubResource("RectangleShape2D_6qtjh")
+
+[node name="LeftArrow" type="Sprite2D" parent="." unique_id=220634472]
+position = Vector2(-252, 0)
+texture = ExtResource("1_qh30w")
+
+[node name="DownArrow" type="Sprite2D" parent="." unique_id=369128837]
+position = Vector2(-84, 0)
+texture = ExtResource("2_kf7yq")
+
+[node name="UpArrow" type="Sprite2D" parent="." unique_id=1615533957]
+position = Vector2(84, 0)
+texture = ExtResource("3_t8bv1")
+
+[node name="RightArrow" type="Sprite2D" parent="." unique_id=1871983948]
+position = Vector2(252, 0)
+texture = ExtResource("4_8x58g")
+
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]
+[connection signal="area_exited" from="." to="." method="OnAreaExited"]

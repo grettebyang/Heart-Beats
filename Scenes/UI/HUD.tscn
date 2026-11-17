@@ -1,0 +1,372 @@
+[gd_scene format=3 uid="uid://cn8yhnd75tk7f"]
+
+[ext_resource type="Script" uid="uid://d2c8a6smwhm4y" path="res://Scripts/UI/HUDs/Hud.cs" id="1_d2sja"]
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="2_i4i0y"]
+[ext_resource type="Texture2D" uid="uid://cqx5hwtqxsq2n" path="res://Assets/ImageFiles/Icons/Heart.png" id="3_yenib"]
+[ext_resource type="Script" uid="uid://du8b24kxlr7nf" path="res://Scripts/UI/Elements/BeatPulser.cs" id="4_pydgx"]
+[ext_resource type="Script" uid="uid://luk37pde3fcp" path="res://Scripts/UI/Elements/UICounter.cs" id="5_eebq5"]
+[ext_resource type="Script" uid="uid://bgrwpee0xu6sy" path="res://Scripts/UI/Elements/DifficultyBar.cs" id="6_18ujm"]
+[ext_resource type="Script" uid="uid://c2ydxd3httdnq" path="res://Scripts/UI/Menus/EndCard.cs" id="7_jt2rc"]
+[ext_resource type="Script" uid="uid://cwy0itdycho7b" path="res://Scripts/UI/Menus/PauseScreen.cs" id="8_pd044"]
+
+[sub_resource type="Gradient" id="Gradient_md4fy"]
+colors = PackedColorArray(0, 0, 0, 0.49019608, 1, 1, 1, 0.49019608)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g1p33"]
+gradient = SubResource("Gradient_md4fy")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_2ptjp"]
+colors = PackedColorArray(0.28235295, 0.7764706, 0.23529412, 1, 1, 0.33333334, 0.17254902, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6qtjh"]
+gradient = SubResource("Gradient_2ptjp")
+
+[node name="Hud" type="Control" unique_id=170940268 node_paths=PackedStringArray("BPMLabel", "TotalNotesLabel", "TotalComboLabel", "StreakComboLabel", "DifficultyBar", "EndCard", "GameCard", "PauseScreen")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d2sja")
+BPMLabel = NodePath("HudLayer/GameCard/BPMWrapper/BPM/Counter")
+TotalNotesLabel = NodePath("HudLayer/GameCard/TotalNotesWrapper")
+TotalComboLabel = NodePath("HudLayer/GameCard/TotalComboWrapper")
+StreakComboLabel = NodePath("HudLayer/GameCard/StreakComboWrapper")
+DifficultyBar = NodePath("HudLayer/DifficultyMeter/Diffuculty")
+EndCard = NodePath("HudLayer/EndCard")
+GameCard = NodePath("HudLayer/GameCard")
+PauseScreen = NodePath("PauseLayer/Pause")
+
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=117129123]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="HudLayer" unique_id=692195989]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_i4i0y")
+color = Color(1, 0.74509805, 0.49019608, 1)
+
+[node name="GameCard" type="VBoxContainer" parent="HudLayer" unique_id=1842291081]
+offset_right = 399.0
+offset_bottom = 288.0
+
+[node name="BPMWrapper" type="Control" parent="HudLayer/GameCard" unique_id=960312102]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BPM" type="HBoxContainer" parent="HudLayer/GameCard/BPMWrapper" unique_id=810197508]
+layout_mode = 1
+offset_right = 473.0
+offset_bottom = 66.0
+
+[node name="BPM" type="Label" parent="HudLayer/GameCard/BPMWrapper/BPM" unique_id=760722636]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "BPM: "
+
+[node name="Counter" type="Label" parent="HudLayer/GameCard/BPMWrapper/BPM" unique_id=827192381]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "90"
+
+[node name="MarginContainer" type="MarginContainer" parent="HudLayer/GameCard/BPMWrapper/BPM" unique_id=255976065]
+custom_minimum_size = Vector2(25.64, 0)
+layout_mode = 2
+
+[node name="HeartIcon" type="TextureRect" parent="HudLayer/GameCard/BPMWrapper/BPM" unique_id=1754834669]
+modulate = Color(1, 0.30980393, 0.3137255, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_i4i0y")
+texture = ExtResource("3_yenib")
+expand_mode = 3
+stretch_mode = 4
+script = ExtResource("4_pydgx")
+_pulseScale = Vector2(1.4, 1.4)
+
+[node name="TotalNotesWrapper" type="Control" parent="HudLayer/GameCard" unique_id=486181962 node_paths=PackedStringArray("_counterLabel")]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_eebq5")
+_counterLabel = NodePath("TotalNotes/Counter")
+
+[node name="TotalNotes" type="HBoxContainer" parent="HudLayer/GameCard/TotalNotesWrapper" unique_id=418398261]
+layout_mode = 1
+offset_right = 425.0
+offset_bottom = 66.0
+
+[node name="TotalNotes" type="Label" parent="HudLayer/GameCard/TotalNotesWrapper/TotalNotes" unique_id=314807077]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Total Notes: "
+
+[node name="Counter" type="Label" parent="HudLayer/GameCard/TotalNotesWrapper/TotalNotes" unique_id=1287030839]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="TotalComboWrapper" type="Control" parent="HudLayer/GameCard" unique_id=838587324 node_paths=PackedStringArray("_counterLabel")]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_eebq5")
+_counterLabel = NodePath("TotalCombo/Counter")
+
+[node name="TotalCombo" type="HBoxContainer" parent="HudLayer/GameCard/TotalComboWrapper" unique_id=1368680529]
+layout_mode = 1
+offset_right = 473.0
+offset_bottom = 66.0
+
+[node name="TotalCombo" type="Label" parent="HudLayer/GameCard/TotalComboWrapper/TotalCombo" unique_id=613561301]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Total Combo: "
+
+[node name="Counter" type="Label" parent="HudLayer/GameCard/TotalComboWrapper/TotalCombo" unique_id=2108489801]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="StreakComboWrapper" type="Control" parent="HudLayer/GameCard" unique_id=2041694238 node_paths=PackedStringArray("_counterLabel")]
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("5_eebq5")
+_counterLabel = NodePath("StreakCombo/Counter")
+
+[node name="StreakCombo" type="HBoxContainer" parent="HudLayer/GameCard/StreakComboWrapper" unique_id=1089773492]
+layout_mode = 1
+offset_right = 473.0
+offset_bottom = 66.0
+
+[node name="StreakCombo" type="Label" parent="HudLayer/GameCard/StreakComboWrapper/StreakCombo" unique_id=554711610]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Streak Combo: "
+
+[node name="Counter" type="Label" parent="HudLayer/GameCard/StreakComboWrapper/StreakCombo" unique_id=91425352]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="DifficultyMeter" type="Control" parent="HudLayer" unique_id=118513989]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Diffuculty" type="TextureProgressBar" parent="HudLayer/DifficultyMeter" unique_id=761400642]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 590.0
+offset_top = 12.0
+offset_right = 1290.0
+offset_bottom = 58.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_i4i0y")
+step = 0.1
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_g1p33")
+texture_progress = SubResource("GradientTexture2D_6qtjh")
+script = ExtResource("6_18ujm")
+_easyColor = Color(0.28235295, 0.7764706, 0.23529412, 1)
+_hardColor = Color(1, 0.33333334, 0.17254902, 1)
+
+[node name="Label" type="Label" parent="HudLayer/DifficultyMeter" unique_id=1592853104]
+z_index = 1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 828.5
+offset_top = -8.0
+offset_right = 1051.5
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 34
+text = "Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndCard" type="VBoxContainer" parent="HudLayer" unique_id=457922643 node_paths=PackedStringArray("AverageBPMLabel", "TotalNotesLabel", "TotalComboLabel", "HighestStreakLabel", "_focusButton")]
+process_mode = 4
+visible = false
+z_index = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.5
+offset_top = -192.75
+offset_right = 264.5
+offset_bottom = 192.75
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_jt2rc")
+AverageBPMLabel = NodePath("BPM/Counter")
+TotalNotesLabel = NodePath("TotalCombo/TotalNotesCounter")
+TotalComboLabel = NodePath("TotalCombo/TotalComboCounter")
+HighestStreakLabel = NodePath("StreakCombo/Counter")
+_focusButton = NodePath("Retry")
+
+[node name="BPM" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=83700185]
+layout_mode = 2
+alignment = 1
+
+[node name="BPM" type="Label" parent="HudLayer/EndCard/BPM" unique_id=1569717303]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Average BPM: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/BPM" unique_id=2119650323]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "90"
+
+[node name="TotalCombo" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=1592853776]
+layout_mode = 2
+alignment = 1
+
+[node name="TotalCombo" type="Label" parent="HudLayer/EndCard/TotalCombo" unique_id=2125048297]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Notes Hit Accuracy: "
+
+[node name="TotalComboCounter" type="Label" parent="HudLayer/EndCard/TotalCombo" unique_id=2078442035]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="Slash" type="Label" parent="HudLayer/EndCard/TotalCombo" unique_id=1073054562]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "/"
+
+[node name="TotalNotesCounter" type="Label" parent="HudLayer/EndCard/TotalCombo" unique_id=665785070]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="StreakCombo" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=903139945]
+layout_mode = 2
+alignment = 1
+
+[node name="StreakCombo" type="Label" parent="HudLayer/EndCard/StreakCombo" unique_id=1443581862]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Highest Streak: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/StreakCombo" unique_id=138455514]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="Retry" type="Button" parent="HudLayer/EndCard" unique_id=1365495695]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Return")
+focus_neighbor_bottom = NodePath("../Return")
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 43
+text = "Retry"
+
+[node name="Return" type="Button" parent="HudLayer/EndCard" unique_id=378842429]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Retry")
+focus_neighbor_bottom = NodePath("../Retry")
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 43
+text = "Main Menu"
+
+[node name="PauseLayer" type="CanvasLayer" parent="." unique_id=2033260133]
+layer = 2
+
+[node name="Pause" type="VBoxContainer" parent="PauseLayer" unique_id=551782836 node_paths=PackedStringArray("_focusButton")]
+process_mode = 4
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.5
+offset_top = -192.75
+offset_right = 264.5
+offset_bottom = 192.75
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_pd044")
+_focusButton = NodePath("Resume")
+
+[node name="Paused" type="Label" parent="PauseLayer/Pause" unique_id=1093331983]
+custom_minimum_size = Vector2(0, 109.3)
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="Button" parent="PauseLayer/Pause" unique_id=994068156]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Return")
+focus_neighbor_bottom = NodePath("../Restart")
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 43
+text = "Resume"
+
+[node name="Restart" type="Button" parent="PauseLayer/Pause" unique_id=1211098341]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_bottom = NodePath("../Return")
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 43
+text = "Restart"
+
+[node name="Return" type="Button" parent="PauseLayer/Pause" unique_id=426112952]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Restart")
+focus_neighbor_bottom = NodePath("../Resume")
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 43
+text = "Main Menu"
+
+[connection signal="pressed" from="HudLayer/EndCard/Retry" to="." method="RetryButtonPressed"]
+[connection signal="pressed" from="HudLayer/EndCard/Return" to="." method="ReturnButtonPressed"]
+[connection signal="pressed" from="PauseLayer/Pause/Resume" to="." method="ResumeButtonPressed"]
+[connection signal="pressed" from="PauseLayer/Pause/Restart" to="." method="RetryButtonPressed"]
+[connection signal="pressed" from="PauseLayer/Pause/Return" to="." method="ReturnButtonPressed"]

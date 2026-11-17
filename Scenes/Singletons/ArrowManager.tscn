@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://sn4yfiipyn4l"]
+
+[ext_resource type="Script" uid="uid://d1tkc700ivt5q" path="res://Scripts/Arrows/ArrowManager.cs" id="1_l3q3g"]
+[ext_resource type="PackedScene" uid="uid://cn8yhnd75tk7f" path="res://Scenes/UI/HUD.tscn" id="2_vbq0o"]
+[ext_resource type="PackedScene" uid="uid://maqkk8ceybte" path="res://Scenes/Arrows/BeatLine.tscn" id="3_imtyl"]
+
+[node name="ArrowManager" type="Node" unique_id=2084076514 node_paths=PackedStringArray("BeatLine")]
+script = ExtResource("1_l3q3g")
+BeatLine = NodePath("BeatLine")
+ArrowSpeed = 200.0
+
+[node name="Hud" parent="." unique_id=170940268 instance=ExtResource("2_vbq0o")]
+
+[node name="BeatLine" parent="." unique_id=1061623683 instance=ExtResource("3_imtyl")]
+position = Vector2(960, 138.615)
