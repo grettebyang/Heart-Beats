@@ -13,6 +13,7 @@ public partial class GameManager : Node
 	// References
 	private BeatKeeper _beatKeeper;
 	private SaveManager _saveManager;
+	public Node HypeRate;
 
 	// Scene loading
 	private Node _mainScene { get; set; }
@@ -41,6 +42,9 @@ public partial class GameManager : Node
 
 		_mainScene = GetNode<Node2D>("/root/Main");
 		GotoScene(_mainMenuScene);
+
+		// Initialize HypeRate
+		InitializeHypeRate();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -66,6 +70,32 @@ public partial class GameManager : Node
 		Node scene = (Node)GD.Load<PackedScene>(path).Instantiate();
 		_mainScene.AddChild(scene);
 		_levelScene = scene;
+	}
+
+	private void InitializeHypeRate()
+	{
+		HypeRate = GetNode<Node>("/root/HypeRate");
+
+		if((bool)HypeRate.Call("connect_to_server"))
+		{
+			// Hook signals
+			HypeRate.Connect("heartbeat_received", Callable.From<String, int>(HeartbeatReceived));
+			HypeRate.Connect("connected", Callable.From(HypeRateConnected));
+		}
+	}
+
+	public void HypeRateConnected()
+	{
+		GD.Print("hype rate connected");
+		if((bool)HypeRate.Call("join_heartbeat_channel", "AEE24"))
+		{
+			GD.Print("joined channel");
+		}
+	}
+
+	public void HeartbeatReceived(String channelName, int heartBeat)
+	{
+		GD.Print("Heart rate: " + heartBeat);	
 	}
 
 	public void TogglePause(bool pause)

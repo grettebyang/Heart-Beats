@@ -60,15 +60,19 @@ public partial class BeatKeeper : Node
 		_arrowManager.OnArrowHit += ArrowHit;
 		_arrowManager.OnArrowMiss += ArrowMiss;
 
-		GameManager.Instance.OnGamePaused += Pause;
-		OnSongEnded += GameManager.Instance.SaveHighScore;
+		GameManager gm = GameManager.Instance;
+		gm.OnGamePaused += Pause;
+		OnSongEnded += gm.SaveHighScore;
+		gm.HypeRate.Connect("heartbeat_received", Callable.From<String, int>(OnNewBPMReceived));
 
 		StartSong();
 	}
 
     public override void _ExitTree()
     {
-        GameManager.Instance.OnGamePaused -= Pause;
+		GameManager gm = GameManager.Instance;
+        gm.OnGamePaused -= Pause;
+		gm.HypeRate.Disconnect("heartbeat_received", Callable.From<String, int>(OnNewBPMReceived));
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -245,15 +249,15 @@ public partial class BeatKeeper : Node
 	private void ArrowMiss()
 	{
 		_streakCombo = 0;
-		OnStreakComboUpdated.Invoke(_streakCombo);
+		OnStreakComboUpdated?.Invoke(_streakCombo);
 		//GD.Print("arrow miss");
 	}
 
-	private void OnNewBPMReceived(int newBPM)
+	private void OnNewBPMReceived(String channel, int newBPM)
 	{
 		BPM = newBPM;
 		_soundtrack.ChangePlaybackSpeedFromBPM(BPM);
-		OnBPMUpdated.Invoke(BPM);
+		OnBPMUpdated?.Invoke(BPM);
 	}
 
 	public void Pause(bool pause)

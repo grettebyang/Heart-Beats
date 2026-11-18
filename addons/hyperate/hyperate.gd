@@ -51,6 +51,7 @@ func connect_to_server() -> bool:
 	var cleaned_token = token.lstrip(" \t").rstrip(" \t")
 	var real_url = _build_url(endpoint_url, cleaned_token)
 	var error = _websocket_client.connect_to_url(real_url)
+	print(real_url)
 
 	if error:
 		return false
@@ -160,7 +161,7 @@ func _process(_delta):
 		return
 
 	_websocket_client.poll()
-
+	
 	var current_state = _websocket_client.get_ready_state()
 
 	if _websocket_client.get_available_packet_count() > 0:
@@ -168,10 +169,12 @@ func _process(_delta):
 
 	match [current_state, _last_state]:
 		[_websocket_client.STATE_OPEN, _websocket_client.STATE_CONNECTING]:
+			print("connect")
 			_rejoin_channels()
 			_heartbeat_timer.start()
 			connected.emit()
 		[_websocket_client.STATE_OPEN, _websocket_client.STATE_CLOSED]:
+			print("connect")
 			_rejoin_channels()
 			_heartbeat_timer.start()
 			connected.emit()
