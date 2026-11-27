@@ -14,6 +14,7 @@ public partial class GameManager : Node
 	private BeatKeeper _beatKeeper;
 	private SaveManager _saveManager;
 	public Node HypeRate;
+	public int CurrentBPM;
 
 	// Scene loading
 	private Node _mainScene { get; set; }
@@ -87,7 +88,7 @@ public partial class GameManager : Node
 	public void HypeRateConnected()
 	{
 		GD.Print("hype rate connected");
-		if((bool)HypeRate.Call("join_heartbeat_channel", "AEE24"))
+		if((bool)HypeRate.Call("join_heartbeat_channel", HypeRateSessionData.SessionID))
 		{
 			GD.Print("joined channel");
 		}
@@ -96,6 +97,7 @@ public partial class GameManager : Node
 	public void HeartbeatReceived(String channelName, int heartBeat)
 	{
 		GD.Print("Heart rate: " + heartBeat);	
+		CurrentBPM = heartBeat;
 	}
 
 	public void TogglePause(bool pause)
@@ -116,6 +118,11 @@ public partial class GameManager : Node
 		GameInSession = false;
 		TogglePause(false);
 		OnGameEnded?.Invoke();
+		ReturnToMenu();
+	}
+
+	public void ReturnToMenu()
+	{
 		GotoScene(_mainMenuScene);
 	}
 

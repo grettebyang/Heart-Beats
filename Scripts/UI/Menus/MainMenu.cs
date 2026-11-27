@@ -8,6 +8,9 @@ public partial class MainMenu : Node2D
 	// Buttons
 	[Export] private Control _buttonsList;
 
+	// Labels
+	[Export] private Label _highScore;
+
 	// Signals
 	public event Notify OnPlayButtonPressed;
 	public event Notify OnCalibrationButtonPressed;
@@ -17,6 +20,10 @@ public partial class MainMenu : Node2D
 	public override void _Ready()
 	{
 		_gameManager = GameManager.Instance;
+
+		_highScore.Text = _gameManager.HighScore.ToString();
+
+		// hook signals
 		OnPlayButtonPressed += _gameManager.StartGame;
 		OnCalibrationButtonPressed += _gameManager.CalibrateRhythm;
 		OnQuitButtonPressed += _gameManager.QuitGame;

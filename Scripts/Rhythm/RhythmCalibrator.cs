@@ -33,7 +33,6 @@ public partial class RhythmCalibrator : Node
 	public override void _Ready()
 	{
 		_gameManager = GameManager.Instance;
-		_clicktrack.OnBarStart += CycleSequence;
 
 		StartCalibration();
 	}
@@ -48,11 +47,11 @@ public partial class RhythmCalibrator : Node
 	public override void _Process(double delta)
 	{
 		// update soundtrack
-		_clicktrack.PlaySoundtrack();
 		if(!Rolling)
 		{
 			return;
 		}
+		_clicktrack.PlaySoundtrack();
 		_clicktrack.UpdateSoundtrack();
 
 		// gather input
@@ -65,14 +64,6 @@ public partial class RhythmCalibrator : Node
 		{
 			_curBeatHit = true;
 			_curDifference += _clicktrack._calibratedPlaybackPosition;
-		}
-	}
-
-	private void CycleSequence(float timePassed)
-	{
-        for(int i = 0; i < _sequence.Count; i++)
-		{
-			
 		}
 	}
 
@@ -148,7 +139,7 @@ public partial class RhythmCalibrator : Node
 
 	public void ReturnToMenu()
 	{
-		_gameManager.GameEnd();
+		_gameManager.ReturnToMenu();
 	}
 	
 }

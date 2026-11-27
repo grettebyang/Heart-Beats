@@ -64,6 +64,7 @@ public partial class BeatKeeper : Node
 		gm.OnGamePaused += Pause;
 		OnSongEnded += gm.SaveHighScore;
 		gm.HypeRate.Connect("heartbeat_received", Callable.From<String, int>(OnNewBPMReceived));
+		BPM = gm.CurrentBPM;
 
 		StartSong();
 	}
@@ -124,7 +125,8 @@ public partial class BeatKeeper : Node
 
 		//Soundtrack setup
 		_soundtrack.RestartTrack();
-		BPM = _soundtrack.BPM;
+		//BPM = _soundtrack.BPM;
+		_averageBPM = BPM;
 		_sequenceNoteCount = _soundtrack.BeatsPerMeasure;
 		DifficultyLevel = (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure;
 
@@ -256,6 +258,7 @@ public partial class BeatKeeper : Node
 	private void OnNewBPMReceived(String channel, int newBPM)
 	{
 		BPM = newBPM;
+		_averageBPM = (_averageBPM + BPM) / 2;
 		_soundtrack.ChangePlaybackSpeedFromBPM(BPM);
 		OnBPMUpdated?.Invoke(BPM);
 	}
