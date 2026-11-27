@@ -1,12 +1,105 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|c:\\users\\greyan-4-local\\documents\\github\\heart-beats\\rhythm\\beatkeeper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|solutionrelative:rhythm\\beatkeeper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|c:\\users\\greyan-4-local\\documents\\github\\heart-beats\\midi\\meltymidiplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|solutionrelative:midi\\meltymidiplayer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|c:\\users\\greyan-4-local\\documents\\github\\heart-beats\\ui\\hud.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|solutionrelative:ui\\hud.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|c:\\users\\greyan-4-local\\documents\\github\\heart-beats\\rhythm\\arrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|solutionrelative:rhythm\\arrow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|c:\\users\\greyan-4-local\\documents\\github\\heart-beats\\rhythm\\arrowpool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{77337125-226F-4E4E-9605-D2C5F8A7D9C0}|Heart Beats.csproj|solutionrelative:rhythm\\arrowpool.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MeltyMidiPlayer.cs",
+              "DocumentMoniker": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\MIDI\\MeltyMidiPlayer.cs",
+              "RelativeDocumentMoniker": "MIDI\\MeltyMidiPlayer.cs",
+              "ToolTip": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\MIDI\\MeltyMidiPlayer.cs",
+              "RelativeToolTip": "MIDI\\MeltyMidiPlayer.cs",
+              "ViewState": "AgIAADsAAAAAAAAAAADwv2kAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T13:13:41.512Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "BeatKeeper.cs",
+              "DocumentMoniker": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\Rhythm\\BeatKeeper.cs",
+              "RelativeDocumentMoniker": "Rhythm\\BeatKeeper.cs",
+              "ToolTip": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\Rhythm\\BeatKeeper.cs",
+              "RelativeToolTip": "Rhythm\\BeatKeeper.cs",
+              "ViewState": "AgIAAFEAAAAAAAAAAAAqwHAAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T13:20:23.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Arrow.cs",
+              "DocumentMoniker": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\Rhythm\\Arrow.cs",
+              "RelativeDocumentMoniker": "Rhythm\\Arrow.cs",
+              "ToolTip": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\Rhythm\\Arrow.cs",
+              "RelativeToolTip": "Rhythm\\Arrow.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T13:13:30.705Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ArrowPool.cs",
+              "DocumentMoniker": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\Rhythm\\ArrowPool.cs",
+              "RelativeDocumentMoniker": "Rhythm\\ArrowPool.cs",
+              "ToolTip": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\Rhythm\\ArrowPool.cs",
+              "RelativeToolTip": "Rhythm\\ArrowPool.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T13:13:00.8Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Hud.cs",
+              "DocumentMoniker": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\UI\\Hud.cs",
+              "RelativeDocumentMoniker": "UI\\Hud.cs",
+              "ToolTip": "C:\\Users\\greyan-4-local\\Documents\\GitHub\\Heart-Beats\\UI\\Hud.cs",
+              "RelativeToolTip": "UI\\Hud.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-11T13:11:00.154Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
