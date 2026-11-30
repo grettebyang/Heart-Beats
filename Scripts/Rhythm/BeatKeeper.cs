@@ -156,7 +156,7 @@ public partial class BeatKeeper : Node
 			{
 				if(i % subdivisions == 0)
 				{
-					weight++;
+					weight *= 2;
 					if(weight > maxWeight)
 					{
 						maxWeight = weight;
@@ -198,7 +198,7 @@ public partial class BeatKeeper : Node
 
     private void SpawnArrows(float timePassed)
     {
-		float[] colorWeights = { DifficultyLevel*.5f + .5f, _sequenceNoteCount - 1, (1 - DifficultyLevel)*.5f + .5f };
+		float[] colorWeights = { DifficultyLevel*1f + .5f, _sequenceNoteCount - 1, (1 - DifficultyLevel)*1f + .5f };
         for(int i = 0; i < _nextSequence.Count; i++)
         {
 			int direction = _nextSequence[i];

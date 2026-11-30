@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dj5gf0x4rfvu8" path="res://Scripts/MIDI/MeltyMidiPlayer.cs" id="2_b70k1"]
 [ext_resource type="Script" uid="uid://hpxf15omwf5l" path="res://Scripts/UI/HUDs/CalibrationHud.cs" id="3_76n36"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_b70k1"]
+[ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="6_cu4bc"]
 [ext_resource type="Script" uid="uid://bifu3b80xu1f1" path="res://Scripts/UI/Menus/CalibrationEndCard.cs" id="8_uo1ku"]
 
 [sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_ndlk2"]
@@ -131,12 +132,13 @@ theme = ExtResource("4_b70k1")
 theme_override_font_sizes/font_size = 50
 text = "0"
 
-[node name="Return" type="Button" parent="Hud/CanvasLayer/EndCard" unique_id=378842429]
+[node name="Return" parent="Hud/CanvasLayer/EndCard" unique_id=457099307 instance=ExtResource("6_cu4bc")]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("4_b70k1")
-theme_override_font_sizes/font_size = 43
+
+[node name="Label" parent="Hud/CanvasLayer/EndCard/Return" index="2" unique_id=567648854]
 text = "Main Menu"
 
 [connection signal="pressed" from="Hud/CanvasLayer/EndCard/Return" to="BeatKeeper" method="ReturnToMenu"]
-[connection signal="pressed" from="Hud/CanvasLayer/EndCard/Return" to="Hud" method="ReturnButtonPressed"]
+
+[editable path="Hud/CanvasLayer/EndCard/Return"]

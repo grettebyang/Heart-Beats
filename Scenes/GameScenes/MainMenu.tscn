@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bbby81nbkcn72" path="res://Scripts/UI/Menus/MainMenu.cs" id="1_f3mrs"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="2_vd2p3"]
 [ext_resource type="Texture2D" uid="uid://cqx5hwtqxsq2n" path="res://Assets/ImageFiles/Icons/Heart.png" id="3_6dec5"]
+[ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="4_vd2p3"]
 
 [node name="MainMenu" type="Node2D" unique_id=313350897 node_paths=PackedStringArray("_buttonsList", "_highScore")]
 script = ExtResource("1_f3mrs")
@@ -81,7 +82,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="PlayButton" type="Button" parent="CanvasLayer/Buttons" unique_id=488845515]
+[node name="PlayButton" parent="CanvasLayer/Buttons" unique_id=457099307 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
 offset_left = 770.0
 offset_top = 467.0
@@ -89,14 +90,13 @@ offset_right = 1406.0
 offset_bottom = 565.0
 rotation = 0.06981317
 pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_vertical = 3
-focus_neighbor_top = NodePath("../Quit")
-focus_neighbor_bottom = NodePath("../RhythmCalibration")
-theme = ExtResource("2_vd2p3")
-theme_override_font_sizes/font_size = 48
-text = "Play Game"
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../RhythmCalibrationButton")
 
-[node name="RhythmCalibration" type="Button" parent="CanvasLayer/Buttons" unique_id=1950839484]
+[node name="Label" parent="CanvasLayer/Buttons/PlayButton" index="2" unique_id=567648854]
+text = "Play"
+
+[node name="RhythmCalibrationButton" parent="CanvasLayer/Buttons" unique_id=1528625142 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
 offset_left = 526.99994
 offset_top = 641.99994
@@ -104,28 +104,30 @@ offset_right = 1163.0
 offset_bottom = 739.99994
 rotation = -0.06806784
 pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_vertical = 3
 focus_neighbor_top = NodePath("../PlayButton")
-focus_neighbor_bottom = NodePath("../Quit")
-theme = ExtResource("2_vd2p3")
-theme_override_font_sizes/font_size = 48
+focus_neighbor_bottom = NodePath("../QuitButton")
+
+[node name="Label" parent="CanvasLayer/Buttons/RhythmCalibrationButton" index="2" unique_id=567648854]
 text = "Rhythm Calibration"
 
-[node name="Quit" type="Button" parent="CanvasLayer/Buttons" unique_id=1927101983]
+[node name="QuitButton" parent="CanvasLayer/Buttons" unique_id=1155439790 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
 offset_left = 751.0
 offset_top = 829.0
-offset_right = 1387.0001
+offset_right = 1387.0
 offset_bottom = 927.0
 rotation = 0.10297442
 pivot_offset_ratio = Vector2(0.5, 0.5)
-size_flags_vertical = 3
-focus_neighbor_top = NodePath("../RhythmCalibration")
+focus_neighbor_top = NodePath("../RhythmCalibrationButton")
 focus_neighbor_bottom = NodePath("../PlayButton")
-theme = ExtResource("2_vd2p3")
-theme_override_font_sizes/font_size = 48
+
+[node name="Label" parent="CanvasLayer/Buttons/QuitButton" index="2" unique_id=567648854]
 text = "Quit"
 
 [connection signal="pressed" from="CanvasLayer/Buttons/PlayButton" to="." method="PlayButtonPressed"]
-[connection signal="pressed" from="CanvasLayer/Buttons/RhythmCalibration" to="." method="CalibrationButtonPressed"]
-[connection signal="pressed" from="CanvasLayer/Buttons/Quit" to="." method="QuitButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/RhythmCalibrationButton" to="." method="CalibrationButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/QuitButton" to="." method="QuitButtonPressed"]
+
+[editable path="CanvasLayer/Buttons/PlayButton"]
+[editable path="CanvasLayer/Buttons/RhythmCalibrationButton"]
+[editable path="CanvasLayer/Buttons/QuitButton"]

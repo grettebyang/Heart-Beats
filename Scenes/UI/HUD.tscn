@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://luk37pde3fcp" path="res://Scripts/UI/Elements/UICounter.cs" id="5_eebq5"]
 [ext_resource type="Script" uid="uid://bgrwpee0xu6sy" path="res://Scripts/UI/Elements/DifficultyBar.cs" id="6_18ujm"]
 [ext_resource type="Script" uid="uid://c2ydxd3httdnq" path="res://Scripts/UI/Menus/EndCard.cs" id="7_jt2rc"]
+[ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="8_i4i0y"]
 [ext_resource type="Script" uid="uid://cwy0itdycho7b" path="res://Scripts/UI/Menus/PauseScreen.cs" id="8_pd044"]
 
 [sub_resource type="Gradient" id="Gradient_md4fy"]
@@ -291,22 +292,22 @@ theme = ExtResource("2_i4i0y")
 theme_override_font_sizes/font_size = 50
 text = "0"
 
-[node name="Retry" type="Button" parent="HudLayer/EndCard" unique_id=1365495695]
+[node name="Retry" parent="HudLayer/EndCard" unique_id=457099307 instance=ExtResource("8_i4i0y")]
 layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../Return")
 focus_neighbor_bottom = NodePath("../Return")
-theme = ExtResource("2_i4i0y")
-theme_override_font_sizes/font_size = 43
+
+[node name="Label" parent="HudLayer/EndCard/Retry" index="2" unique_id=567648854]
 text = "Retry"
 
-[node name="Return" type="Button" parent="HudLayer/EndCard" unique_id=378842429]
+[node name="Return" parent="HudLayer/EndCard" unique_id=1411759930 instance=ExtResource("8_i4i0y")]
 layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../Retry")
 focus_neighbor_bottom = NodePath("../Retry")
-theme = ExtResource("2_i4i0y")
-theme_override_font_sizes/font_size = 43
+
+[node name="Label" parent="HudLayer/EndCard/Return" index="2" unique_id=567648854]
 text = "Main Menu"
 
 [node name="PauseLayer" type="CanvasLayer" parent="." unique_id=2033260133]
@@ -338,35 +339,41 @@ text = "Paused"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Resume" type="Button" parent="PauseLayer/Pause" unique_id=994068156]
+[node name="Resume" parent="PauseLayer/Pause" unique_id=1141801755 instance=ExtResource("8_i4i0y")]
 layout_mode = 2
 size_flags_vertical = 3
-focus_neighbor_top = NodePath("../Return")
+focus_neighbor_top = NodePath("../MainMenu")
 focus_neighbor_bottom = NodePath("../Restart")
-theme = ExtResource("2_i4i0y")
-theme_override_font_sizes/font_size = 43
+
+[node name="Label" parent="PauseLayer/Pause/Resume" index="2" unique_id=567648854]
 text = "Resume"
 
-[node name="Restart" type="Button" parent="PauseLayer/Pause" unique_id=1211098341]
+[node name="Restart" parent="PauseLayer/Pause" unique_id=1197891686 instance=ExtResource("8_i4i0y")]
 layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../Resume")
-focus_neighbor_bottom = NodePath("../Return")
-theme = ExtResource("2_i4i0y")
-theme_override_font_sizes/font_size = 43
+focus_neighbor_bottom = NodePath("../MainMenu")
+
+[node name="Label" parent="PauseLayer/Pause/Restart" index="2" unique_id=567648854]
 text = "Restart"
 
-[node name="Return" type="Button" parent="PauseLayer/Pause" unique_id=426112952]
+[node name="MainMenu" parent="PauseLayer/Pause" unique_id=85109385 instance=ExtResource("8_i4i0y")]
 layout_mode = 2
 size_flags_vertical = 3
 focus_neighbor_top = NodePath("../Restart")
 focus_neighbor_bottom = NodePath("../Resume")
-theme = ExtResource("2_i4i0y")
-theme_override_font_sizes/font_size = 43
+
+[node name="Label" parent="PauseLayer/Pause/MainMenu" index="2" unique_id=567648854]
 text = "Main Menu"
 
 [connection signal="pressed" from="HudLayer/EndCard/Retry" to="." method="RetryButtonPressed"]
 [connection signal="pressed" from="HudLayer/EndCard/Return" to="." method="ReturnButtonPressed"]
 [connection signal="pressed" from="PauseLayer/Pause/Resume" to="." method="ResumeButtonPressed"]
 [connection signal="pressed" from="PauseLayer/Pause/Restart" to="." method="RetryButtonPressed"]
-[connection signal="pressed" from="PauseLayer/Pause/Return" to="." method="ReturnButtonPressed"]
+[connection signal="pressed" from="PauseLayer/Pause/MainMenu" to="." method="ReturnButtonPressed"]
+
+[editable path="HudLayer/EndCard/Retry"]
+[editable path="HudLayer/EndCard/Return"]
+[editable path="PauseLayer/Pause/Resume"]
+[editable path="PauseLayer/Pause/Restart"]
+[editable path="PauseLayer/Pause/MainMenu"]
