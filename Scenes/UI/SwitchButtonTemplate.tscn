@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://d1ggw5h0kmby2"]
+
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="1_voum7"]
+[ext_resource type="Script" uid="uid://cvte4dnlygk0s" path="res://Scripts/UI/Elements/ButtonTemplate.cs" id="2_sfvy8"]
+[ext_resource type="Texture2D" uid="uid://6mis1tuc7ev2" path="res://Assets/ImageFiles/Icons/whitesquare.jpg" id="3_1lis7"]
+
+[node name="CheckButton" type="CheckButton" unique_id=1436270946 node_paths=PackedStringArray("HoverImage")]
+offset_right = 268.0
+offset_bottom = 72.0
+theme = ExtResource("1_voum7")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
+text = "Button"
+script = ExtResource("2_sfvy8")
+HoverImage = NodePath("HoverRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=827954486]
+modulate = Color(1, 0.84313726, 0.40784314, 1)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_voum7")
+texture = ExtResource("3_1lis7")
+expand_mode = 1
+
+[node name="HoverRect" type="TextureRect" parent="." unique_id=1236117764]
+visible = false
+modulate = Color(0.3019608, 0.30980393, 1, 1)
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_voum7")
+texture = ExtResource("3_1lis7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=567648854]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Button"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="focus_entered" from="." to="." method="Hover"]
+[connection signal="focus_exited" from="." to="." method="Unhover"]
