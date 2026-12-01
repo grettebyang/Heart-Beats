@@ -65,8 +65,9 @@ public partial class BeatKeeper : Node
 		OnSongEnded += gm.SaveHighScore;
 		gm.HypeRate.Connect("heartbeat_received", Callable.From<String, int>(OnNewBPMReceived));
 		BPM = gm.CurrentBPM;
+        OnBPMUpdated?.Invoke(BPM);
 
-		StartSong();
+        StartSong();
 	}
 
     public override void _ExitTree()

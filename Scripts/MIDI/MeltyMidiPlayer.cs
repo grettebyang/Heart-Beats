@@ -230,7 +230,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	public void ChangePlaybackSpeedFromBPM(int newBPM)
 	{
-		Speed = (float)newBPM / (float)BPM;
+		Speed = ((float)newBPM / (float)BPM);
 		GD.Print("new speed" + Speed);
 	}
 
