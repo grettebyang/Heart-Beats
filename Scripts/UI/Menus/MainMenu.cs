@@ -14,7 +14,8 @@ public partial class MainMenu : Node2D
 	// Signals
 	public event Notify OnPlayButtonPressed;
 	public event Notify OnCalibrationButtonPressed;
-	public event Notify OnQuitButtonPressed;
+    public event Notify OnOptionsPressed;
+    public event Notify OnQuitButtonPressed;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -26,7 +27,8 @@ public partial class MainMenu : Node2D
 		// hook signals
 		OnPlayButtonPressed += _gameManager.StartGame;
 		OnCalibrationButtonPressed += _gameManager.CalibrateRhythm;
-		OnQuitButtonPressed += _gameManager.QuitGame;
+        OnOptionsPressed += _gameManager.Settings;
+        OnQuitButtonPressed += _gameManager.QuitGame;
 
 		((Button)_buttonsList.GetChild(0)).GrabFocus();
 	}
@@ -45,9 +47,14 @@ public partial class MainMenu : Node2D
 	public void CalibrationButtonPressed()
 	{
 		OnCalibrationButtonPressed?.Invoke();
-	}
+    }
 
-	public void QuitButtonPressed()
+    public void OptionsPressed()
+    {
+        OnOptionsPressed?.Invoke();
+    }
+
+    public void QuitButtonPressed()
 	{
 		OnQuitButtonPressed?.Invoke();
 	}

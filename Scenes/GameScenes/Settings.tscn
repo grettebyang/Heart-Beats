@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://mkdjqu68b3kh"]
 
+[ext_resource type="Script" uid="uid://fgqix7cbsxrx" path="res://Scenes/GameScenes/Settings.cs" id="1_loy2c"]
 [ext_resource type="PackedScene" uid="uid://d1ggw5h0kmby2" path="res://Scenes/UI/SwitchButtonTemplate.tscn" id="2_phsqf"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_e7exs"]
 [ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="6_2erwb"]
 
-[node name="SettingsScreen" type="Node2D" unique_id=2043885411]
+[node name="SettingsScreen" type="Node2D" unique_id=2043885411 node_paths=PackedStringArray("_buttonsList")]
+script = ExtResource("1_loy2c")
+_buttonsList = NodePath("CanvasLayer/VBoxContainer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=897272451]
 
@@ -51,7 +54,7 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/DifficultyChangingArrows" index="3" unique_id=567648854]
-text = "Difficulty Changing Arrows"
+text = "Static Difficulty"
 
 [node name="QuitButton" parent="CanvasLayer/VBoxContainer" unique_id=2124746665 instance=ExtResource("6_2erwb")]
 layout_mode = 2
@@ -73,6 +76,11 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[connection signal="toggled" from="CanvasLayer/VBoxContainer/DoublesSwitch" to="." method="ToggleDoubles"]
+[connection signal="toggled" from="CanvasLayer/VBoxContainer/OnlyLRArrows" to="." method="ToggleLRArrows"]
+[connection signal="toggled" from="CanvasLayer/VBoxContainer/DifficultyChangingArrows" to="." method="ToggleStaticDifficulty"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/QuitButton" to="." method="QuitButtonPressed"]
 
 [editable path="CanvasLayer/VBoxContainer/DoublesSwitch"]
 [editable path="CanvasLayer/VBoxContainer/OnlyLRArrows"]

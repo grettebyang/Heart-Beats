@@ -21,7 +21,9 @@ public partial class BeatKeeper : Node
 	[Export] private MeltyMidiPlayer _soundtrack;
     private Array<int> _nextSequence = new Array<int>();
     private RandomNumberGenerator RandomGenerator = new RandomNumberGenerator();
-	private int _sequenceNoteCount = 2; // this is the number of arrows that will spawn per sequence/bar
+	private float[] _baseDirectionWeights = new float[4] { 1, 1, 1, 1 };
+    private float[] _colorWeights = new float[3] { 1, 1, 1 };
+    private int _sequenceNoteCount = 2; // this is the number of arrows that will spawn per sequence/bar
 	private int _totalNotes = 0;
 	private int _totalCombo = 0;
 	private int _streakCombo = 0;
@@ -30,6 +32,9 @@ public partial class BeatKeeper : Node
 	public int BPM; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
 	private int _noteIncrementMultiplier = 1;
 	public float DifficultyLevel;
+	private float _colorBaseWeight = .5f;
+	private float _colorWeightMultiplier = 1f;
+	private float _doublesWeight = .5f;
 	public bool Rolling = false;
 	public bool Paused = false;
 
@@ -66,8 +71,47 @@ public partial class BeatKeeper : Node
 		gm.HypeRate.Connect("heartbeat_received", Callable.From<String, int>(OnNewBPMReceived));
 		BPM = gm.CurrentBPM;
         OnBPMUpdated?.Invoke(BPM);
+		SetupSettings(gm.Options);
 
         StartSong();
+	}
+
+	private void SetupSettings(OptionsSettings options)
+    {
+        if (options.Doubles)
+		{
+			_doublesWeight = .5f;
+		}
+        else
+        {
+            _doublesWeight = 0f;
+        }
+
+        if (options.RestrictedDirections)
+        {
+			_baseDirectionWeights[1] = 0;
+			_baseDirectionWeights[2] = 0;
+        }
+		else
+        {
+            _baseDirectionWeights[1] = 1;
+            _baseDirectionWeights[2] = 1;
+        }
+		foreach (int w in _baseDirectionWeights)
+		{
+			GD.Print(w);
+		}
+
+		if(options.StaticDifficulty) // no colored arrows will spawn
+		{
+			_colorBaseWeight = 0;
+			_colorWeightMultiplier = 0;
+		}
+		else
+        {
+            _colorBaseWeight = .5f;
+            _colorWeightMultiplier = 1f;
+        }
 	}
 
     public override void _ExitTree()
@@ -171,11 +215,15 @@ public partial class BeatKeeper : Node
 			}
 			if(i < subdivisionsPerMeasure)
 			{
-				directionWeights[i] = new float[]{ 1, 1, 1, 1 };
+				directionWeights[i] = new float[4] { 1, 1, 1, 1 };
+				for(int j = 0; j < 4; j++)
+				{
+					directionWeights[i][j] = _baseDirectionWeights[j];
+				}
 			}
 			else // Make doubles only half as common as singles
 			{
-				weight /= 2f;
+				weight *= .5f;
 			}
             sequenceIndexes[i] = weight;
             _nextSequence[i] = -1;
@@ -199,8 +247,11 @@ public partial class BeatKeeper : Node
 
     private void SpawnArrows(float timePassed)
     {
-		float[] colorWeights = { DifficultyLevel*1f + .5f, _sequenceNoteCount - 1, (1 - DifficultyLevel)*1f + .5f };
-        for(int i = 0; i < _nextSequence.Count; i++)
+		//float[] colorWeights = { DifficultyLevel*1f + .5f, _sequenceNoteCount - 1, (1 - DifficultyLevel)*1f + .5f };
+		_colorWeights[0] = DifficultyLevel * _colorWeightMultiplier + _colorBaseWeight;
+        _colorWeights[2] = (1 - DifficultyLevel) * _colorWeightMultiplier + _colorBaseWeight;
+
+        for (int i = 0; i < _nextSequence.Count; i++)
         {
 			int direction = _nextSequence[i];
             if(direction >= 0)
@@ -208,7 +259,7 @@ public partial class BeatKeeper : Node
 				_totalNotes++;
 
 				// Randomize color
-				EArrowColor color = (EArrowColor)RandomGenerator.RandWeighted(colorWeights) - 1;
+				EArrowColor color = (EArrowColor)RandomGenerator.RandWeighted(_colorWeights) - 1;
 				
                 // Spawn the arrow
 				_arrowManager.SpawnArrow((float)((i % _soundtrack.SubdivisionsPerMeasure) + _soundtrack.SubdivisionsPerMeasure) * _soundtrack.BeatDuration - timePassed, direction, color);

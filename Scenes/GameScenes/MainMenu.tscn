@@ -85,9 +85,9 @@ offset_bottom = 40.0
 [node name="PlayButton" parent="CanvasLayer/Buttons" unique_id=457099307 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
 offset_left = 770.0
-offset_top = 467.0
+offset_top = 423.195
 offset_right = 1406.0
-offset_bottom = 565.0
+offset_bottom = 521.1953
 rotation = 0.06981317
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../QuitButton")
@@ -98,27 +98,41 @@ text = "Play"
 
 [node name="RhythmCalibrationButton" parent="CanvasLayer/Buttons" unique_id=1528625142 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
-offset_left = 526.99994
-offset_top = 641.99994
+offset_left = 527.0
+offset_top = 566.77
 offset_right = 1163.0
-offset_bottom = 739.99994
+offset_bottom = 664.77
 rotation = -0.06806784
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../PlayButton")
-focus_neighbor_bottom = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../Options")
 
 [node name="Label" parent="CanvasLayer/Buttons/RhythmCalibrationButton" index="2" unique_id=567648854]
 text = "Rhythm Calibration"
 
-[node name="QuitButton" parent="CanvasLayer/Buttons" unique_id=1155439790 instance=ExtResource("4_vd2p3")]
+[node name="Options" parent="CanvasLayer/Buttons" unique_id=526553621 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
-offset_left = 751.0
-offset_top = 829.0
-offset_right = 1387.0
-offset_bottom = 927.0
-rotation = 0.10297442
+offset_left = 789.925
+offset_top = 695.21
+offset_right = 1425.9266
+offset_bottom = 793.21
+rotation = 0.034906585
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../RhythmCalibrationButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+
+[node name="Label" parent="CanvasLayer/Buttons/Options" index="2" unique_id=567648854]
+text = "Options"
+
+[node name="QuitButton" parent="CanvasLayer/Buttons" unique_id=1155439790 instance=ExtResource("4_vd2p3")]
+layout_mode = 0
+offset_left = 563.7
+offset_top = 829.0
+offset_right = 1199.698
+offset_bottom = 927.0
+rotation = -0.04712389
+pivot_offset_ratio = Vector2(0.5, 0.5)
+focus_neighbor_top = NodePath("../Options")
 focus_neighbor_bottom = NodePath("../PlayButton")
 
 [node name="Label" parent="CanvasLayer/Buttons/QuitButton" index="2" unique_id=567648854]
@@ -126,8 +140,10 @@ text = "Quit"
 
 [connection signal="pressed" from="CanvasLayer/Buttons/PlayButton" to="." method="PlayButtonPressed"]
 [connection signal="pressed" from="CanvasLayer/Buttons/RhythmCalibrationButton" to="." method="CalibrationButtonPressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/Options" to="." method="OptionsPressed"]
 [connection signal="pressed" from="CanvasLayer/Buttons/QuitButton" to="." method="QuitButtonPressed"]
 
 [editable path="CanvasLayer/Buttons/PlayButton"]
 [editable path="CanvasLayer/Buttons/RhythmCalibrationButton"]
+[editable path="CanvasLayer/Buttons/Options"]
 [editable path="CanvasLayer/Buttons/QuitButton"]

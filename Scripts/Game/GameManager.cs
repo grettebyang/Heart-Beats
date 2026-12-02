@@ -1,7 +1,15 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public delegate void PauseGame(bool pause);
+
+public struct OptionsSettings()
+{
+	public bool Doubles = true;
+	public bool RestrictedDirections = false;
+	public bool StaticDifficulty = false;
+}
 
 public partial class GameManager : Node
 {
@@ -22,12 +30,14 @@ public partial class GameManager : Node
 	private string _mainMenuScene = "res://Scenes/GameScenes/MainMenu.tscn";
 	private string _mainLevelScene = "res://Scenes/GameScenes/Game.tscn";
 	private string _calibrationScene = "res://Scenes/GameScenes/RhythmCalibration.tscn";
+    private string _settingsScene = "res://Scenes/GameScenes/Settings.tscn";
 
-	// Game
-	public bool GameInSession { get; private set; }
+    // Game
+    public bool GameInSession { get; private set; }
 	public float AudioCalibrationOffset = 0;
 	public bool Paused { get; private set; } = false;
 	public int HighScore = 0;
+	public OptionsSettings Options = new OptionsSettings();
 
 	// Signals
 	public event PauseGame OnGamePaused;
@@ -130,11 +140,16 @@ public partial class GameManager : Node
 	{
 		AudioCalibrationOffset = 0;
 		GotoScene(_calibrationScene);
-	}
+    }
+
+	public void Settings()
+    {
+        GotoScene(_settingsScene);
+    }
 
 
-	// Save & Load
-	public void LoadSaveData()
+    // Save & Load
+    public void LoadSaveData()
 	{
 		JSONSaveData save = _saveManager.GetSaveData();
 		AudioCalibrationOffset = save.AudioCalibrationOffset;
@@ -150,6 +165,7 @@ public partial class GameManager : Node
 		}
 	}
 
+	// Quit game
 	public void QuitGame()
 	{
 		_saveManager.SaveAudioCalibration(AudioCalibrationOffset);

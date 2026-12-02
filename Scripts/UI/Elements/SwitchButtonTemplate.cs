@@ -6,9 +6,9 @@ public partial class SwitchButtonTemplate : ButtonTemplate
     [Export] TextureRect OnImage;
     [Export] TextureRect OffImage;
     public bool On;
-    public void Toggle()
+    public void Toggle(bool toggle)
     {
-        On = !On;
+        On = toggle;
         OnImage.Visible = On;
         OffImage.Visible = !On;
     }
