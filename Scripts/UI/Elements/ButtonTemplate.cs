@@ -15,12 +15,12 @@ public partial class ButtonTemplate : Button
 	{
 	}
 
-	public void Hover()
+	virtual public void Hover()
 	{
 		HoverImage.Visible = true;
 	}
 
-	public void Unhover()
+	virtual public void Unhover()
 	{
 		HoverImage.Visible = false;
 	}

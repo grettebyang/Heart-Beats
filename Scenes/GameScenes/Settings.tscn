@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://mkdjqu68b3kh"]
 
+[ext_resource type="PackedScene" uid="uid://d1ggw5h0kmby2" path="res://Scenes/UI/SwitchButtonTemplate.tscn" id="2_phsqf"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_e7exs"]
 [ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="6_2erwb"]
 
@@ -16,54 +17,64 @@ grow_vertical = 2
 theme = ExtResource("4_e7exs")
 color = Color(0.7254902, 0.6313726, 1, 1)
 
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=702842601]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -529.6875
+offset_top = -218.5
+offset_right = 529.6875
+offset_bottom = 218.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DoublesSwitch" parent="CanvasLayer/VBoxContainer" unique_id=457099307 instance=ExtResource("2_phsqf")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" parent="CanvasLayer/VBoxContainer/DoublesSwitch" index="3" unique_id=567648854]
+text = "Doubles"
+
+[node name="OnlyLRArrows" parent="CanvasLayer/VBoxContainer" unique_id=1961513772 instance=ExtResource("2_phsqf")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" parent="CanvasLayer/VBoxContainer/OnlyLRArrows" index="3" unique_id=567648854]
+text = "Only Left/Right Arrows"
+
+[node name="DifficultyChangingArrows" parent="CanvasLayer/VBoxContainer" unique_id=1360023080 instance=ExtResource("2_phsqf")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" parent="CanvasLayer/VBoxContainer/DifficultyChangingArrows" index="3" unique_id=567648854]
+text = "Difficulty Changing Arrows"
+
+[node name="QuitButton" parent="CanvasLayer/VBoxContainer" unique_id=2124746665 instance=ExtResource("6_2erwb")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" parent="CanvasLayer/VBoxContainer/QuitButton" index="2" unique_id=567648854]
+text = "Main Menu"
+
 [node name="Buttons" type="Control" parent="CanvasLayer" unique_id=19233058]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="PlayButton" parent="CanvasLayer/Buttons" unique_id=457099307 instance=ExtResource("6_2erwb")]
-layout_mode = 0
-offset_left = 770.0
-offset_top = 467.0
-offset_right = 1406.0
-offset_bottom = 565.0
-rotation = 0.06981317
-pivot_offset_ratio = Vector2(0.5, 0.5)
-focus_neighbor_top = NodePath("../QuitButton")
-focus_neighbor_bottom = NodePath("../RhythmCalibrationButton")
-
-[node name="Label" parent="CanvasLayer/Buttons/PlayButton" index="2" unique_id=567648854]
-text = "Play"
-
-[node name="RhythmCalibrationButton" parent="CanvasLayer/Buttons" unique_id=1612763704 instance=ExtResource("6_2erwb")]
-layout_mode = 0
-offset_left = 526.99994
-offset_top = 641.99994
-offset_right = 1163.0
-offset_bottom = 739.99994
-rotation = -0.06806784
-pivot_offset_ratio = Vector2(0.5, 0.5)
-focus_neighbor_top = NodePath("../PlayButton")
-focus_neighbor_bottom = NodePath("../QuitButton")
-
-[node name="Label" parent="CanvasLayer/Buttons/RhythmCalibrationButton" index="2" unique_id=567648854]
-text = "Rhythm Calibration"
-
-[node name="QuitButton" parent="CanvasLayer/Buttons" unique_id=2124746665 instance=ExtResource("6_2erwb")]
-layout_mode = 0
-offset_left = 751.0
-offset_top = 829.0
-offset_right = 1387.0
-offset_bottom = 927.0
-rotation = 0.10297442
-pivot_offset_ratio = Vector2(0.5, 0.5)
-focus_neighbor_top = NodePath("../RhythmCalibrationButton")
-focus_neighbor_bottom = NodePath("../PlayButton")
-
-[node name="Label" parent="CanvasLayer/Buttons/QuitButton" index="2" unique_id=567648854]
-text = "Quit"
-
-[editable path="CanvasLayer/Buttons/PlayButton"]
-[editable path="CanvasLayer/Buttons/RhythmCalibrationButton"]
-[editable path="CanvasLayer/Buttons/QuitButton"]
+[editable path="CanvasLayer/VBoxContainer/DoublesSwitch"]
+[editable path="CanvasLayer/VBoxContainer/OnlyLRArrows"]
+[editable path="CanvasLayer/VBoxContainer/DifficultyChangingArrows"]
+[editable path="CanvasLayer/VBoxContainer/QuitButton"]
