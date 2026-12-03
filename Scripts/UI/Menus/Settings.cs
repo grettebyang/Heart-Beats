@@ -13,9 +13,9 @@ public partial class Settings : Node
 	{
 		_gameManager = GameManager.Instance;
         Godot.Collections.Array<Node> buttons = _buttonsList.GetChildren();
-        (buttons[0] as SwitchButtonTemplate).Toggle(_gameManager.Options.Doubles);
-        (buttons[1] as SwitchButtonTemplate).Toggle(_gameManager.Options.RestrictedDirections);
-        (buttons[2] as SwitchButtonTemplate).Toggle(_gameManager.Options.StaticDifficulty);
+        (buttons[0] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.Doubles);
+        (buttons[1] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.RestrictedDirections);
+        (buttons[2] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.StaticDifficulty);
         ((Button)_buttonsList.GetChild(0)).GrabFocus();
     }
 

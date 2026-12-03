@@ -6,6 +6,12 @@ public partial class SwitchButtonTemplate : ButtonTemplate
     [Export] TextureRect OnImage;
     [Export] TextureRect OffImage;
     public bool On;
+
+    public void SetSwitchState(bool toggle)
+    {
+        ButtonPressed = toggle;
+        Toggle(toggle);
+    }
     public void Toggle(bool toggle)
     {
         On = toggle;

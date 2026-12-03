@@ -223,7 +223,7 @@ public partial class BeatKeeper : Node
 			}
 			else // Make doubles only half as common as singles
 			{
-				weight *= .5f;
+				weight *= _doublesWeight;
 			}
             sequenceIndexes[i] = weight;
             _nextSequence[i] = -1;
