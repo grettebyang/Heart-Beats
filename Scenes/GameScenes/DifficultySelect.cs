@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class DifficultySelect : Node
+public partial class DifficultySelect : Control
 {
     private List<SelectButtonTemplate> _buttons = new List<SelectButtonTemplate>();
     private int _selectedIndex;

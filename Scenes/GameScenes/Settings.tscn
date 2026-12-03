@@ -10,7 +10,7 @@
 [node name="SettingsScreen" type="Node2D" unique_id=2043885411 node_paths=PackedStringArray("_buttonsList", "_difficultySettings")]
 script = ExtResource("1_loy2c")
 _buttonsList = NodePath("CanvasLayer/VBoxContainer")
-_difficultySettings = NodePath("CanvasLayer/VBoxContainer/DiffucultySelect")
+_difficultySettings = NodePath("CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=897272451]
 
@@ -57,53 +57,54 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/DifficultyChangingArrows" index="3" unique_id=567648854]
-text = "Static Difficulty"
+text = "Constant Difficulty"
 
 [node name="MarginContainer5" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=29581434]
-custom_minimum_size = Vector2(20, 20)
+custom_minimum_size = Vector2(20, 74)
 layout_mode = 2
 
-[node name="DiffucultySelect" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=2043704769]
+[node name="DiffucultySelect" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/MarginContainer5" unique_id=2043704769]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("4_jo61e")
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/DiffucultySelect" unique_id=1547338108]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1547338108]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 
-[node name="Easy" parent="CanvasLayer/VBoxContainer/DiffucultySelect" unique_id=1889411106 instance=ExtResource("5_hw387")]
+[node name="Easy" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1889411106 instance=ExtResource("5_hw387")]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Label" parent="CanvasLayer/VBoxContainer/DiffucultySelect/Easy" index="3" unique_id=567648854]
+[node name="Label" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Easy" index="3" unique_id=567648854]
 text = "Easy"
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer/DiffucultySelect" unique_id=228150882]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=228150882]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 
-[node name="Medium" parent="CanvasLayer/VBoxContainer/DiffucultySelect" unique_id=1359252369 instance=ExtResource("5_hw387")]
+[node name="Medium" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1359252369 instance=ExtResource("5_hw387")]
 layout_mode = 2
 size_flags_horizontal = 3
 ButtonIndex = 1
 
-[node name="SelectRect" parent="CanvasLayer/VBoxContainer/DiffucultySelect/Medium" index="2" unique_id=1878793633]
+[node name="SelectRect" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Medium" index="2" unique_id=1878793633]
 visible = true
 
-[node name="Label" parent="CanvasLayer/VBoxContainer/DiffucultySelect/Medium" index="3" unique_id=567648854]
+[node name="Label" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Medium" index="3" unique_id=567648854]
 text = "Medium"
 
-[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer/DiffucultySelect" unique_id=1489334688]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1489334688]
 custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 
-[node name="Hard" parent="CanvasLayer/VBoxContainer/DiffucultySelect" unique_id=1109774705 instance=ExtResource("5_hw387")]
+[node name="Hard" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1109774705 instance=ExtResource("5_hw387")]
 layout_mode = 2
 size_flags_horizontal = 3
 ButtonIndex = 2
 
-[node name="Label" parent="CanvasLayer/VBoxContainer/DiffucultySelect/Hard" index="3" unique_id=567648854]
+[node name="Label" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Hard" index="3" unique_id=567648854]
 text = "Hard"
 
 [node name="MarginContainer6" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=400870598]
@@ -143,7 +144,7 @@ grow_vertical = 2
 [editable path="CanvasLayer/VBoxContainer/DoublesSwitch"]
 [editable path="CanvasLayer/VBoxContainer/OnlyLRArrows"]
 [editable path="CanvasLayer/VBoxContainer/DifficultyChangingArrows"]
-[editable path="CanvasLayer/VBoxContainer/DiffucultySelect/Easy"]
-[editable path="CanvasLayer/VBoxContainer/DiffucultySelect/Medium"]
-[editable path="CanvasLayer/VBoxContainer/DiffucultySelect/Hard"]
+[editable path="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Easy"]
+[editable path="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Medium"]
+[editable path="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Hard"]
 [editable path="CanvasLayer/VBoxContainer/QuitButton"]
