@@ -4,11 +4,12 @@ using System.Collections.Generic;
 
 public delegate void PauseGame(bool pause);
 
-public struct OptionsSettings()
+public class OptionsSettings()
 {
 	public bool Doubles = true;
 	public bool RestrictedDirections = false;
 	public bool StaticDifficulty = false;
+	public int Difficulty = 1;
 }
 
 public partial class GameManager : Node
@@ -22,7 +23,7 @@ public partial class GameManager : Node
 	private BeatKeeper _beatKeeper;
 	private SaveManager _saveManager;
 	public Node HypeRate;
-	public int CurrentBPM;
+	public int CurrentBPM = 45;
 
 	// Scene loading
 	private Node _mainScene { get; set; }
@@ -154,6 +155,7 @@ public partial class GameManager : Node
 		JSONSaveData save = _saveManager.GetSaveData();
 		AudioCalibrationOffset = save.AudioCalibrationOffset;
 		HighScore = save.HighScore;
+		save.OptionsData.GetOptionsSave(ref Options);
 	}
 
 	public void SaveHighScore(int avgBPM, int totalCombo, int totalNotes, int highestStreak)
@@ -169,6 +171,7 @@ public partial class GameManager : Node
 	public void QuitGame()
 	{
 		_saveManager.SaveAudioCalibration(AudioCalibrationOffset);
+		_saveManager.SaveOptions(Options);
 		_saveManager.OverwriteSaveFile();
 
 		GetTree().Quit();

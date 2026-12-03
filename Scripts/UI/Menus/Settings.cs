@@ -5,6 +5,7 @@ public partial class Settings : Node
 {
     // Buttons
     [Export] private Control _buttonsList;
+    [Export] private DifficultySelect _difficultySettings;
 
     public GameManager _gameManager;
 
@@ -17,6 +18,9 @@ public partial class Settings : Node
         (buttons[1] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.RestrictedDirections);
         (buttons[2] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.StaticDifficulty);
         ((Button)_buttonsList.GetChild(0)).GrabFocus();
+
+        _difficultySettings.OnSelectedDifficulty += SelectDifficutly;
+        _difficultySettings.SetSelectedDifficultyButton(_gameManager.Options.Difficulty);
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -37,6 +41,11 @@ public partial class Settings : Node
     public void ToggleStaticDifficulty(bool on)
     {
         _gameManager.Options.StaticDifficulty = on;
+    }
+
+    public void SelectDifficutly(int difficulty)
+    {
+        _gameManager.Options.Difficulty = difficulty;
     }
 
     public void QuitButtonPressed()

@@ -24,7 +24,7 @@ public partial class SaveManager : Node
 
 	void SetupSaveFile()
 	{
-        //GD.Print("User data: " + OS.GetUserDataDir());
+        GD.Print("User data: " + OS.GetUserDataDir());
 		_saveDataPath = OS.GetUserDataDir() + _saveDataPath;
 		if(Godot.FileAccess.FileExists(_saveDataPath))
 		{
@@ -72,6 +72,11 @@ public partial class SaveManager : Node
 	public void SaveAudioCalibration(float calibration)
 	{
 		_saveData.AudioCalibrationOffset = calibration;
+	}
+
+	public void SaveOptions(OptionsSettings options)
+	{
+		_saveData.OptionsData.SetOptionsSave(options);
 	}
 
 	public JSONSaveData GetSaveData()

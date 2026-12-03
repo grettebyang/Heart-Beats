@@ -29,7 +29,7 @@ public partial class BeatKeeper : Node
 	private int _streakCombo = 0;
 	private int _hightestStreak = 0;
 	private int _averageBPM;
-	public int BPM; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
+	public int BPM = 45; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
 	private int _noteIncrementMultiplier = 1;
 	public float DifficultyLevel;
 	private float _colorBaseWeight = .5f;
@@ -70,8 +70,8 @@ public partial class BeatKeeper : Node
 		OnSongEnded += gm.SaveHighScore;
 		gm.HypeRate.Connect("heartbeat_received", Callable.From<String, int>(OnNewBPMReceived));
 		BPM = gm.CurrentBPM;
+		_soundtrack.ChangePlaybackSpeedFromBPM(BPM);
         OnBPMUpdated?.Invoke(BPM);
-		SetupSettings(gm.Options);
 
         StartSong();
 	}
@@ -106,9 +106,21 @@ public partial class BeatKeeper : Node
 		{
 			_colorBaseWeight = 0;
 			_colorWeightMultiplier = 0;
+
+			switch(options.Difficulty)
+			{
+				case 0 : _soundtrack.Subdivisions = 1; _sequenceNoteCount = _soundtrack.BeatsPerMeasure; break;
+				case 1 : _soundtrack.Subdivisions = _soundtrack.MaxSubdivisions/2; _sequenceNoteCount = (_soundtrack.MaxSubdivisionsPerMeasure)/2; break;
+				case 2 : _soundtrack.Subdivisions = _soundtrack.MaxSubdivisions; _sequenceNoteCount = (_soundtrack.MaxSubdivisionsPerMeasure); break;
+				default : break;
+			}
+			_soundtrack.SubdividedBPM = _soundtrack.Subdivisions * _soundtrack.BPM;
+			_soundtrack.SubdivisionsPerMeasure = _soundtrack.Subdivisions * _soundtrack.BeatsPerMeasure;
+			_soundtrack.BeatDuration = 60f / _soundtrack.SubdividedBPM;
 		}
 		else
         {
+			_sequenceNoteCount = _soundtrack.BeatsPerMeasure;
             _colorBaseWeight = .5f;
             _colorWeightMultiplier = 1f;
         }
@@ -170,9 +182,9 @@ public partial class BeatKeeper : Node
 
 		//Soundtrack setup
 		_soundtrack.RestartTrack();
+		SetupSettings(GameManager.Instance.Options);
 		//BPM = _soundtrack.BPM;
 		_averageBPM = BPM;
-		_sequenceNoteCount = _soundtrack.BeatsPerMeasure;
 		DifficultyLevel = (float)_sequenceNoteCount/(float)_soundtrack.MaxSubdivisionsPerMeasure;
 
         //Sequence setup
