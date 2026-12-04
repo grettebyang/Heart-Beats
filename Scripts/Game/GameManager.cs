@@ -25,6 +25,10 @@ public partial class GameManager : Node
 	public Node HypeRate;
 	public int CurrentBPM = 45;
 
+	// HypeRate
+	private bool _hypeRateConnected = false;
+	private float _connectionAttemptTimer = 0;
+
 	// Scene loading
 	private Node _mainScene { get; set; }
 	private Node _levelScene;
@@ -62,9 +66,19 @@ public partial class GameManager : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if(Input.IsActionJustPressed("Start"))
+		if(GameInSession && Input.IsActionJustPressed("Start"))
 		{
 			TogglePause(!Paused);
+		}
+
+		if(!_hypeRateConnected)
+		{
+			_connectionAttemptTimer += (float)delta;
+            if(_connectionAttemptTimer >= 5)
+            {
+                InitializeHypeRate();
+                _connectionAttemptTimer = 0;
+            }
 		}
 	}
 
@@ -93,6 +107,7 @@ public partial class GameManager : Node
 			// Hook signals
 			HypeRate.Connect("heartbeat_received", Callable.From<String, int>(HeartbeatReceived));
 			HypeRate.Connect("connected", Callable.From(HypeRateConnected));
+			_hypeRateConnected = true;
 		}
 	}
 
