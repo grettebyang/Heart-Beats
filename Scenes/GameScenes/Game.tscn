@@ -2,6 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://btykdk64o4uus" path="res://Scenes/Singletons/BeatKeeper.tscn" id="1_od8wu"]
 [ext_resource type="PackedScene" uid="uid://sn4yfiipyn4l" path="res://Scenes/Singletons/ArrowManager.tscn" id="2_yy40j"]
+[ext_resource type="Script" uid="uid://ll1jet6mg0cl" path="res://Scenes/GameScenes/UIFader.cs" id="3_m40qy"]
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_uil18"]
+[ext_resource type="Texture2D" uid="uid://bxv6qan44jw1g" path="res://Assets/ImageFiles/Arrows/UpArrow.png" id="5_n04qt"]
 
 [node name="MainGameScene" type="Node2D" unique_id=1764405999]
 
@@ -9,6 +12,55 @@
 _arrowManager = NodePath("../ArrowManager")
 
 [node name="ArrowManager" parent="." unique_id=2084076514 instance=ExtResource("2_yy40j")]
+
+[node name="Hints" type="VBoxContainer" parent="ArrowManager/Hud" parent_id_path=PackedInt32Array(2084076514, 170940268) index="2" unique_id=1893901457]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -486.5
+offset_top = -143.0
+offset_right = 486.5
+offset_bottom = 143.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("3_m40qy")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ArrowManager/Hud/Hints" unique_id=726296066]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="ArrowManager/Hud/Hints/HBoxContainer" unique_id=223716568]
+modulate = Color(0.28235295, 0.7764706, 0.23529412, 1)
+layout_mode = 2
+theme = ExtResource("4_uil18")
+texture = ExtResource("5_n04qt")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="ArrowManager/Hud/Hints/HBoxContainer" unique_id=1240386496]
+layout_mode = 2
+theme = ExtResource("4_uil18")
+theme_override_font_sizes/font_size = 48
+text = "   Decreases Arrow Frequency"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="ArrowManager/Hud/Hints" unique_id=1038105181]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="ArrowManager/Hud/Hints/HBoxContainer3" unique_id=2086018683]
+modulate = Color(1, 0.33333334, 0.17254902, 1)
+layout_mode = 2
+texture = ExtResource("5_n04qt")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="ArrowManager/Hud/Hints/HBoxContainer3" unique_id=549873298]
+layout_mode = 2
+theme = ExtResource("4_uil18")
+theme_override_font_sizes/font_size = 48
+text = "   Increases Arrow Frequency"
 
 [editable path="BeatKeeper"]
 [editable path="ArrowManager"]
