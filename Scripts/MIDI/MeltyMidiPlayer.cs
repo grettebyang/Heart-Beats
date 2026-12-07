@@ -13,13 +13,13 @@ public delegate void NotifySpawnArrows(float timePassed);
 
 public struct SoundtrackStartingValues
 {
-	public SoundtrackStartingValues(int subdivisions, int bpm, int beatsPerMeasure)
+	public SoundtrackStartingValues(float subdivisions, int bpm, int beatsPerMeasure)
 	{
 		Subdivisions = subdivisions;
 		BPM = bpm;
 		BeatsPerMeasure = beatsPerMeasure;
 	}
-	public int Subdivisions;
+	public float Subdivisions;
 	public int BPM;
 	public int BeatsPerMeasure;
 }
@@ -44,7 +44,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	//Metronome
 	[Export]
-	public int Subdivisions;
+	public float Subdivisions;
 	[Export]
 	public int MaxSubdivisions;
 	[Export]
@@ -52,7 +52,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 	[Export]
 	public int BeatsPerMeasure;
 	public int MaxSubdivisionsPerMeasure;
-	public int SubdividedBPM;
+	public float SubdividedBPM;
 	public int SubdivisionsPerMeasure;
 	public float MetronomeDelta = 0;
 	public float BeatDuration;
@@ -77,7 +77,9 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 		BeatsPerMeasure = _startingValues.BeatsPerMeasure;
 
 		SubdividedBPM = Subdivisions * BPM;
-		SubdivisionsPerMeasure = Subdivisions * BeatsPerMeasure;
+		SubdivisionsPerMeasure = (int)(Subdivisions * BeatsPerMeasure);
+		GD.Print("SubdividedBPM: " + SubdividedBPM);
+		GD.Print("SubdivisionsPerMeasure: " + SubdivisionsPerMeasure);
 		BeatDuration = 60f / SubdividedBPM;
 		_barDuration = BeatDuration * SubdivisionsPerMeasure;
 		MaxSubdivisionsPerMeasure = MaxSubdivisions * BeatsPerMeasure;
@@ -236,9 +238,9 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	public void ModifySubdivisions(float multiplier)
 	{
-		Subdivisions = Math.Clamp((int)Math.Ceiling((float)Subdivisions * multiplier), 1, MaxSubdivisions);
+		Subdivisions = Math.Clamp(Subdivisions * multiplier, .25f, MaxSubdivisions);
 		SubdividedBPM = Subdivisions * BPM;
-		SubdivisionsPerMeasure = Subdivisions * BeatsPerMeasure;
+		SubdivisionsPerMeasure = (int)(Subdivisions * BeatsPerMeasure);
 		BeatDuration = 60f / SubdividedBPM;
 	}
 

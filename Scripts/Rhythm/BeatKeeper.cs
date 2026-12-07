@@ -19,6 +19,7 @@ public partial class BeatKeeper : Node
 
     // Rhythm sequence generation
 	[Export] private MeltyMidiPlayer _soundtrack;
+	[Export] public float NoteFrequency;
     private Array<int> _nextSequence = new Array<int>();
     private RandomNumberGenerator RandomGenerator = new RandomNumberGenerator();
 	private float[] _baseDirectionWeights = new float[4] { 1, 1, 1, 1 };
@@ -29,7 +30,7 @@ public partial class BeatKeeper : Node
 	private int _streakCombo = 0;
 	private int _hightestStreak = 0;
 	private int _averageBPM;
-	public int BPM = 45; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
+	public int BPM = 90; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
 	private int _noteIncrementMultiplier = 1;
 	public float DifficultyLevel;
 	private float _colorBaseWeight = .5f;
@@ -109,18 +110,18 @@ public partial class BeatKeeper : Node
 
 			switch(options.Difficulty)
 			{
-				case 0 : _soundtrack.Subdivisions = 1; _sequenceNoteCount = _soundtrack.BeatsPerMeasure; break;
-				case 1 : _soundtrack.Subdivisions = _soundtrack.MaxSubdivisions/2; _sequenceNoteCount = (_soundtrack.MaxSubdivisionsPerMeasure)/2; break;
-				case 2 : _soundtrack.Subdivisions = _soundtrack.MaxSubdivisions; _sequenceNoteCount = (_soundtrack.MaxSubdivisionsPerMeasure); break;
+				case 0 : _soundtrack.Subdivisions = 1f; _sequenceNoteCount = (int)(_soundtrack.BeatsPerMeasure * _soundtrack.Subdivisions * NoteFrequency); break;
+				case 1 : _soundtrack.Subdivisions = _soundtrack.MaxSubdivisions/2; _sequenceNoteCount = (int)((_soundtrack.MaxSubdivisionsPerMeasure)/2 * NoteFrequency); break;
+				case 2 : _soundtrack.Subdivisions = _soundtrack.MaxSubdivisions; _sequenceNoteCount = (int)((_soundtrack.MaxSubdivisionsPerMeasure) * NoteFrequency); break;
 				default : break;
 			}
-			_soundtrack.SubdividedBPM = _soundtrack.Subdivisions * _soundtrack.BPM;
-			_soundtrack.SubdivisionsPerMeasure = _soundtrack.Subdivisions * _soundtrack.BeatsPerMeasure;
+			_soundtrack.SubdividedBPM = (int)(_soundtrack.Subdivisions * _soundtrack.BPM);
+			_soundtrack.SubdivisionsPerMeasure = (int)(_soundtrack.Subdivisions * _soundtrack.BeatsPerMeasure);
 			_soundtrack.BeatDuration = 60f / _soundtrack.SubdividedBPM;
 		}
 		else
         {
-			_sequenceNoteCount = _soundtrack.BeatsPerMeasure;
+			_sequenceNoteCount = (int)(_soundtrack.SubdivisionsPerMeasure * NoteFrequency);
             _colorBaseWeight = .5f;
             _colorWeightMultiplier = 1f;
         }
@@ -201,7 +202,7 @@ public partial class BeatKeeper : Node
     {
 		//GD.Print("generate sequence");
         // Called at the start of bar to generate upcoming bar
-		int subdivisionsPerMeasure = _soundtrack.SubdivisionsPerMeasure;
+		int subdivisionsPerMeasure = (int)(_soundtrack.SubdivisionsPerMeasure * NoteFrequency);
         float[] sequenceIndexes = new float[_nextSequence.Count];
 		float[][] directionWeights = new float[subdivisionsPerMeasure][];
 		float maxWeight = 0;
@@ -274,7 +275,7 @@ public partial class BeatKeeper : Node
 				EArrowColor color = (EArrowColor)RandomGenerator.RandWeighted(_colorWeights) - 1;
 				
                 // Spawn the arrow
-				_arrowManager.SpawnArrow((float)((i % _soundtrack.SubdivisionsPerMeasure) + _soundtrack.SubdivisionsPerMeasure) * _soundtrack.BeatDuration - timePassed, direction, color);
+				_arrowManager.SpawnArrow((float)((i % _soundtrack.SubdivisionsPerMeasure)/NoteFrequency + _soundtrack.SubdivisionsPerMeasure) * _soundtrack.BeatDuration - timePassed, direction, color);
             }
         }
 		OnTotalNotesUpdated?.Invoke(_totalNotes);
@@ -289,13 +290,13 @@ public partial class BeatKeeper : Node
 			{
 				//_noteIncrementMultiplier++;
 				_soundtrack.ModifySubdivisions(2f);
-				_nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure * 2);
+				_nextSequence.Resize((int)(_soundtrack.SubdivisionsPerMeasure * NoteFrequency) * 2);
 			}
 			else if(_sequenceNoteCount < _soundtrack.SubdivisionsPerMeasure/2 && _soundtrack.Subdivisions > 1)
 			{
 				//_noteIncrementMultiplier--;
 				_soundtrack.ModifySubdivisions(.5f);
-				_nextSequence.Resize(_soundtrack.SubdivisionsPerMeasure * 2);
+				_nextSequence.Resize((int)(_soundtrack.SubdivisionsPerMeasure * NoteFrequency) * 2);
 			}
 		}
         _totalCombo++;

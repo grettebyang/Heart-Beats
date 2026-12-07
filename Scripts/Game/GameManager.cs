@@ -23,7 +23,7 @@ public partial class GameManager : Node
 	private BeatKeeper _beatKeeper;
 	private SaveManager _saveManager;
 	public Node HypeRate;
-	public int CurrentBPM = 45;
+	public int CurrentBPM = 90;
 
 	// HypeRate
 	private bool _hypeRateConnected = false;
