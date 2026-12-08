@@ -54,8 +54,10 @@ theme = ExtResource("2_i4i0y")
 color = Color(1, 0.74509805, 0.49019608, 1)
 
 [node name="GameCard" type="VBoxContainer" parent="HudLayer" unique_id=1842291081]
-offset_right = 399.0
-offset_bottom = 288.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 439.0
+offset_bottom = 328.0
 
 [node name="BPMWrapper" type="Control" parent="HudLayer/GameCard" unique_id=960312102]
 layout_mode = 2

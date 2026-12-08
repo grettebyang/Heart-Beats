@@ -175,6 +175,8 @@ public partial class GameManager : Node
 
 	public void SaveHighScore(int avgBPM, int totalCombo, int totalNotes, int highestStreak)
 	{
+		// song has ended
+		GameInSession = false;
 		if(highestStreak > HighScore)
 		{
 			HighScore = highestStreak;

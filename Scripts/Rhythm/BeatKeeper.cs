@@ -166,12 +166,12 @@ public partial class BeatKeeper : Node
 		_soundtrack.UpdateSoundtrack();
 		if(_soundtrack.BeatChanged)
 		{
-			OnBeat.Invoke();
+			OnBeat?.Invoke();
 			
 		}
 		if(_soundtrack.HasSongEnded())
 		{
-			OnSongEnded.Invoke(_averageBPM, _totalCombo, _totalNotes, _hightestStreak);
+			OnSongEnded?.Invoke(_averageBPM, _totalCombo, _totalNotes, _hightestStreak);
 			Rolling = false;
 		}
 		_arrowManager.UpdateActiveArrows(_soundtrack.MetronomeDelta);
