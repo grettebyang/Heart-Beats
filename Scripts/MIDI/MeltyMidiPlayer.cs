@@ -44,18 +44,22 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	//Metronome
 	[Export]
-	public float Subdivisions;
+	public float ActualSubdivisions = 4; // for internal use only
 	[Export]
-	public int MaxSubdivisions;
+	public float NoteFrequency = 1;
 	[Export]
 	public int BPM;
 	[Export]
 	public int BeatsPerMeasure;
+	public int MaxSubdivisions; // Max subdivisions
+	
+	public float Subdivisions; // determined by ActualSubdivisions and NoteFrequency, is the perceived subdivisions by BeatKeeper
 	public int MaxSubdivisionsPerMeasure;
 	public float SubdividedBPM;
 	public int SubdivisionsPerMeasure;
 	public float MetronomeDelta = 0;
 	public float BeatDuration;
+	public float ActualBeatDuration;
 	private float _audioCalibrationOffset = 0;
 	private float _curPlaybackPosition = 0;
 	public float _calibratedPlaybackPosition { get; private set; } = 0;
@@ -72,16 +76,19 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	private void Reset()
 	{
-		Subdivisions = _startingValues.Subdivisions;
+		ActualSubdivisions = _startingValues.Subdivisions;
 		BPM = _startingValues.BPM;
 		BeatsPerMeasure = _startingValues.BeatsPerMeasure;
 
-		SubdividedBPM = Subdivisions * BPM;
+		MaxSubdivisions = (int)(NoteFrequency * ActualSubdivisions);
+		SubdividedBPM = ActualSubdivisions * BPM;
+		Subdivisions = NoteFrequency;
 		SubdivisionsPerMeasure = (int)(Subdivisions * BeatsPerMeasure);
-		GD.Print("SubdividedBPM: " + SubdividedBPM);
-		GD.Print("SubdivisionsPerMeasure: " + SubdivisionsPerMeasure);
-		BeatDuration = 60f / SubdividedBPM;
-		_barDuration = BeatDuration * SubdivisionsPerMeasure;
+		//GD.Print("SubdividedBPM: " + SubdividedBPM);
+		//GD.Print("SubdivisionsPerMeasure: " + SubdivisionsPerMeasure);
+		ActualBeatDuration = 60f / SubdividedBPM;
+		BeatDuration = 60f / (Subdivisions * BPM);
+		_barDuration = ActualBeatDuration * ActualSubdivisions * BeatsPerMeasure;
 		MaxSubdivisionsPerMeasure = MaxSubdivisions * BeatsPerMeasure;
 		
 		_curPlaybackPosition = 0;
@@ -89,11 +96,11 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 		MetronomeDelta = 0;
 		if(_audioCalibrationOffset < 0)
 		{
-			_curBeat = SubdivisionsPerMeasure - (int)Math.Floor(Math.Abs(_audioCalibrationOffset)/BeatDuration);
+			_curBeat = (int)(ActualSubdivisions * BeatsPerMeasure) - (int)Math.Floor(Math.Abs(_audioCalibrationOffset)/ActualBeatDuration);
 		}
 		else if(_audioCalibrationOffset > 0)
 		{
-			_curBeat = (int)Math.Floor(_audioCalibrationOffset/BeatDuration);
+			_curBeat = (int)Math.Floor(_audioCalibrationOffset/ActualBeatDuration);
 		}
 		else
 		{
@@ -105,7 +112,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	public override void _Ready()
 	{
-		_startingValues = new SoundtrackStartingValues(Subdivisions, BPM, BeatsPerMeasure);
+		_startingValues = new SoundtrackStartingValues(ActualSubdivisions, BPM, BeatsPerMeasure);
 		_audioCalibrationOffset = GameManager.Instance.AudioCalibrationOffset;
 	}
 	
@@ -186,8 +193,8 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 			_curBar = 1;
 		}
 		int prevBeat = _curBeat;
-		_curBeat = ((int)Math.Floor(timeInThisBar / BeatDuration) % SubdivisionsPerMeasure) + 1;
-		BeatChanged = _curBeat != prevBeat && (Subdivisions == 1 || _curBeat % Subdivisions == 1);
+		_curBeat = ((int)Math.Floor(timeInThisBar / ActualBeatDuration) % MaxSubdivisionsPerMeasure) + 1;
+		BeatChanged = _curBeat != prevBeat && (ActualSubdivisions == 1 || _curBeat % ActualSubdivisions == 1);
 
 		//GD.Print("current playback position: " + _calibratedPlaybackPosition);
 		//GD.Print("track length: " + _trackLength);
@@ -238,10 +245,11 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 
 	public void ModifySubdivisions(float multiplier)
 	{
-		Subdivisions = Math.Clamp(Subdivisions * multiplier, .25f, MaxSubdivisions);
-		SubdividedBPM = Subdivisions * BPM;
+		Subdivisions = Math.Clamp(Subdivisions * multiplier, NoteFrequency, MaxSubdivisions);
+		//SubdividedBPM = Subdivisions * BPM;
 		SubdivisionsPerMeasure = (int)(Subdivisions * BeatsPerMeasure);
-		BeatDuration = 60f / SubdividedBPM;
+		BeatDuration = 60f / (Subdivisions * BPM);
+		//BeatDuration = 60f / SubdividedBPM;
 	}
 
 	public bool HasSongEnded()

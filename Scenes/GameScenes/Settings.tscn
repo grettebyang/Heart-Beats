@@ -64,7 +64,6 @@ custom_minimum_size = Vector2(20, 74)
 layout_mode = 2
 
 [node name="DiffucultySelect" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/MarginContainer5" unique_id=2043704769]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("4_jo61e")

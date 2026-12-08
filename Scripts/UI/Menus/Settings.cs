@@ -17,7 +17,7 @@ public partial class Settings : Node
         (buttons[0] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.Doubles);
         (buttons[1] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.RestrictedDirections);
         (buttons[2] as SwitchButtonTemplate).SetSwitchState(_gameManager.Options.StaticDifficulty);
-        _difficultySettings.Visible = _gameManager.Options.StaticDifficulty;
+        //_difficultySettings.Visible = _gameManager.Options.StaticDifficulty;
         ((Button)_buttonsList.GetChild(0)).GrabFocus();
 
         _difficultySettings.OnSelectedDifficulty += SelectDifficutly;
@@ -42,7 +42,7 @@ public partial class Settings : Node
     public void ToggleStaticDifficulty(bool on)
     {
         _gameManager.Options.StaticDifficulty = on;
-        _difficultySettings.Visible = on;
+        //_difficultySettings.Visible = on;
     }
 
     public void SelectDifficutly(int difficulty)
