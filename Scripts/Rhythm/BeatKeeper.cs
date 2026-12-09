@@ -112,7 +112,8 @@ public partial class BeatKeeper : Node
 		_soundtrack.MaxSubdivisions = (int)(_soundtrack.NoteFrequency * _soundtrack.ActualSubdivisions);
 		_soundtrack.Subdivisions = _soundtrack.NoteFrequency;
 		_soundtrack.SubdivisionsPerMeasure = (int)(_soundtrack.Subdivisions * _soundtrack.BeatsPerMeasure);
-		_soundtrack.BeatDuration = 60f / (_soundtrack.Subdivisions * _soundtrack.BPM);
+        _soundtrack.MaxSubdivisionsPerMeasure = _soundtrack.MaxSubdivisions * _soundtrack.BeatsPerMeasure;
+        _soundtrack.BeatDuration = 60f / (_soundtrack.Subdivisions * _soundtrack.BPM);
 		_sequenceNoteCount = (int)(_soundtrack.SubdivisionsPerMeasure);
 		if(options.StaticDifficulty) // no colored arrows will spawn
 		{
