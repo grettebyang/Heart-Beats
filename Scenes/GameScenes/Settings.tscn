@@ -75,6 +75,10 @@ layout_mode = 2
 [node name="Easy" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1889411106 instance=ExtResource("5_hw387")]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Hard")
+focus_neighbor_top = NodePath("../../../DifficultyChangingArrows")
+focus_neighbor_right = NodePath("../Medium")
+focus_neighbor_bottom = NodePath("../../../QuitButton")
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Easy" index="3" unique_id=567648854]
 text = "Easy"
@@ -86,6 +90,10 @@ layout_mode = 2
 [node name="Medium" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1359252369 instance=ExtResource("5_hw387")]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Easy")
+focus_neighbor_top = NodePath("../../../DifficultyChangingArrows")
+focus_neighbor_right = NodePath("../Hard")
+focus_neighbor_bottom = NodePath("../../../QuitButton")
 ButtonIndex = 1
 
 [node name="SelectRect" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Medium" index="2" unique_id=1878793633]
@@ -101,6 +109,10 @@ layout_mode = 2
 [node name="Hard" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect" unique_id=1109774705 instance=ExtResource("5_hw387")]
 layout_mode = 2
 size_flags_horizontal = 3
+focus_neighbor_left = NodePath("../Medium")
+focus_neighbor_top = NodePath("../../../DifficultyChangingArrows")
+focus_neighbor_right = NodePath("../Easy")
+focus_neighbor_bottom = NodePath("../../../QuitButton")
 ButtonIndex = 2
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/MarginContainer5/DiffucultySelect/Hard" index="3" unique_id=567648854]
