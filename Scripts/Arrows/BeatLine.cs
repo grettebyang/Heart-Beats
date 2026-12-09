@@ -9,6 +9,8 @@ public partial class BeatLine : Area2D
 	[Export] public Sprite2D[] Arrows;
 	[Export] private Vector2 _upScale = new Vector2(.6f, .6f);
 	[Export] private Vector2 _baseScale = new Vector2(.5f, .5f);
+	[Export] private Color _flashColor;
+	[Export] private Color _baseColor;
 
 	// Arrow queues
 	public Queue<int>[] QueuedArrows = new Queue<int>[4];
@@ -25,6 +27,10 @@ public partial class BeatLine : Area2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
+		if(Modulate != _baseColor)
+		{
+			Modulate = Modulate.Lerp(_baseColor, 30f * (float)delta);
+		}
 	}
 
 	public void Reset()
@@ -85,5 +91,10 @@ public partial class BeatLine : Area2D
 		{
 			Arrows[index].Scale = _baseScale;
 		}
+	}
+
+	public void FlashArrow(int index)
+	{
+		Arrows[index].Modulate = _flashColor;
 	}
 }

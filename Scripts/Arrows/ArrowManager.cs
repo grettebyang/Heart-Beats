@@ -61,6 +61,9 @@ public partial class ArrowManager : Node
 					OnArrowHit.Invoke((int)arrow.ArrowColor);
 					arrow.ArrowHit();
 					_arrowPool.ReturnArrow(_indicesInUse[arrowIndex]);
+
+					// flash arrow
+					BeatLine.FlashArrow(i);
 				}
 			}
 		}
