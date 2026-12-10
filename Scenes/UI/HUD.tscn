@@ -281,18 +281,20 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -71.5
-offset_top = 67.42
-offset_right = 71.5
-offset_bottom = 133.42001
+offset_top = 247.165
+offset_right = 71.49988
+offset_bottom = 313.16498
 grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 theme = ExtResource("2_i4i0y")
 theme_override_font_sizes/font_size = 50
 text = "ok"
 horizontal_alignment = 1
 script = ExtResource("7_yenib")
+_clearColor = Color(1, 1, 1, 0)
 _baseColor = Color(1, 1, 1, 1)
 
-[node name="EndCard" type="VBoxContainer" parent="HudLayer" unique_id=457922643 node_paths=PackedStringArray("AverageBPMLabel", "TotalNotesLabel", "TotalComboLabel", "HighestStreakLabel", "_focusButton")]
+[node name="EndCard" type="VBoxContainer" parent="HudLayer" unique_id=457922643 node_paths=PackedStringArray("AverageBPMLabel", "TotalNotesLabel", "TotalComboLabel", "HighestStreakLabel", "RedArrowsLabel", "GreenArrowsLabel", "BlueArrowsLabel", "OKArrowsLabel", "GoodArrowsLabel", "PerfectArrowsLabel", "_focusButton")]
 process_mode = 4
 visible = false
 z_index = 2
@@ -302,9 +304,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -351.5
-offset_top = -303.5
+offset_top = -389.5
 offset_right = 351.5
-offset_bottom = 303.5
+offset_bottom = 389.5
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -313,6 +315,12 @@ AverageBPMLabel = NodePath("BPM/Counter")
 TotalNotesLabel = NodePath("TotalCombo/TotalNotesCounter")
 TotalComboLabel = NodePath("TotalCombo/TotalComboCounter")
 HighestStreakLabel = NodePath("StreakCombo/Counter")
+RedArrowsLabel = NodePath("RedArrows/Counter")
+GreenArrowsLabel = NodePath("GreenArrows/Counter")
+BlueArrowsLabel = NodePath("BlueArrows/Counter")
+OKArrowsLabel = NodePath("OkArrows/Counter")
+GoodArrowsLabel = NodePath("GoodArrows/Counter")
+PerfectArrowsLabel = NodePath("PerfectArrows/Counter")
 _focusButton = NodePath("Retry")
 
 [node name="BPM" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=83700185]
@@ -418,6 +426,54 @@ theme_override_font_sizes/font_size = 50
 text = "Blue Arrows Hit: "
 
 [node name="Counter" type="Label" parent="HudLayer/EndCard/BlueArrows" unique_id=548883352]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="OkArrows" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=1132542501]
+layout_mode = 2
+alignment = 1
+
+[node name="ArrowsCounter" type="Label" parent="HudLayer/EndCard/OkArrows" unique_id=2131245704]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "OK Arrows: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/OkArrows" unique_id=1228274708]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="GoodArrows" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=420193861]
+layout_mode = 2
+alignment = 1
+
+[node name="ArrowsCounter" type="Label" parent="HudLayer/EndCard/GoodArrows" unique_id=289597284]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Good Arrows: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/GoodArrows" unique_id=1591348801]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="PerfectArrows" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=1491688050]
+layout_mode = 2
+alignment = 1
+
+[node name="ArrowsCounter" type="Label" parent="HudLayer/EndCard/PerfectArrows" unique_id=1873934216]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Perfect Arrows: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/PerfectArrows" unique_id=269261733]
 layout_mode = 2
 theme = ExtResource("2_i4i0y")
 theme_override_font_sizes/font_size = 50

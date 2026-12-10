@@ -10,6 +10,9 @@ public partial class EndCard : VBoxContainer
 	[Export] private Label RedArrowsLabel;
 	[Export] private Label GreenArrowsLabel;
 	[Export] private Label BlueArrowsLabel;
+	[Export] private Label OKArrowsLabel;
+	[Export] private Label GoodArrowsLabel;
+	[Export] private Label PerfectArrowsLabel;
 	[Export] private Button _focusButton;
 
 	// Called when the node enters the scene tree for the first time.
@@ -24,7 +27,7 @@ public partial class EndCard : VBoxContainer
 		// this only runs after the song ends and endcard is enabled
 	}
 
-	public void SetEndCardValues(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit)
+	public void SetEndCardValues(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit, int[] accuracyArrowsHit)
 	{
 		AverageBPMLabel.Text = avgBPM.ToString();
 		TotalComboLabel.Text = totalCombo.ToString();
@@ -33,6 +36,9 @@ public partial class EndCard : VBoxContainer
 		GreenArrowsLabel.Text = colorArrowsHit[0].ToString();
 		BlueArrowsLabel.Text = colorArrowsHit[1].ToString();
 		RedArrowsLabel.Text = colorArrowsHit[2].ToString();
+		OKArrowsLabel.Text = accuracyArrowsHit[0].ToString();
+		GoodArrowsLabel.Text = accuracyArrowsHit[1].ToString();
+		PerfectArrowsLabel.Text = accuracyArrowsHit[2].ToString();
 		_focusButton.GrabFocus();
 	}
 

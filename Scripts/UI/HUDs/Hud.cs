@@ -55,12 +55,12 @@ public partial class Hud : Control
 		}
     }
 
-	public void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit)
+	public void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit, int[] accuracyArrowsHit)
 	{
 		_animationPlayer.Play("EndingCardAnimation");
 		
 		EndCard.ProcessMode = ProcessModeEnum.Always;
-		EndCard.SetEndCardValues(avgBPM, totalCombo, totalNotes, highestStreak, colorArrowsHit);
+		EndCard.SetEndCardValues(avgBPM, totalCombo, totalNotes, highestStreak, colorArrowsHit, accuracyArrowsHit);
 		GameCard.Visible = false;
 		EndCard.Visible = true;
 	}

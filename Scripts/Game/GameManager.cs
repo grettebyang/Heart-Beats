@@ -179,7 +179,7 @@ public partial class GameManager : Node
 		save.OptionsData.GetOptionsSave(ref Options);
 	}
 
-	public void SaveHighScore(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit)
+	public void SaveHighScore(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit, int[] accuracyArrowsHit)
 	{
 		// song has ended
 		GameInSession = false;

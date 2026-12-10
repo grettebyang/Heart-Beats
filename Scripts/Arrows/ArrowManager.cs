@@ -66,11 +66,11 @@ public partial class ArrowManager : Node
 					Arrow arrow = _arrowPool.Arrows[_indicesInUse[arrowIndex]];
 					float distance = Math.Abs(BeatLine.Position.Y - arrow.Position.Y);
 					int accuracy = 0;
-					if(distance < 10)
+					if(distance < 25)
 					{
 						accuracy = 2;
 					}
-					else if(distance < 20)
+					else if(distance < 45)
 					{
 						accuracy = 1;
 					}

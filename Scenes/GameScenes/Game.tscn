@@ -12,7 +12,7 @@
 _arrowManager = NodePath("../ArrowManager")
 
 [node name="MidiPlayer" parent="BeatKeeper" index="0" unique_id=244268949]
-Speed = 25.815
+Speed = 1.9649999999999999
 NoteFrequency = 0.5
 BPM = 90
 BeatsPerMeasure = 8

@@ -32,7 +32,7 @@ public partial class AccuracyFeedback : Label
     {
         if(Modulate.A > 0)
         {
-            Modulate = Modulate.Lerp(_clearColor, 10 * (float)delta);
+            Modulate = Modulate.Lerp(_clearColor, 8 * (float)delta);
         }
         if(Scale > _baseScale)
         {

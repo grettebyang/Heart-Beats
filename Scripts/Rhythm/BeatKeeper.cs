@@ -7,7 +7,7 @@ using Microsoft.VisualBasic.FileIO;
 
 public delegate void UpdateUICounter(int value);
 public delegate void UpdateUIProgressBar(float value);
-public delegate void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit);
+public delegate void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit, int[] accuracyArrowsHit);
 public delegate void ShowFeedbackText(int accuracy);
 
 public partial class BeatKeeper : Node
@@ -31,6 +31,7 @@ public partial class BeatKeeper : Node
 	private int _hightestStreak = 0;
 	private int _arrowsMissed = 0;
 	private int[] _colorArrowsHit = new int[3] { 0, 0, 0 };
+	private int[] _accuracyCounts = new int[3] { 0, 0, 0 };
 	private int _averageBPM;
 	public int BPM = 90; // this is the heart rate bpm that determines soundtrack playback speed, not the defined track bpm
 	private int _noteIncrementMultiplier = 1;
@@ -176,7 +177,7 @@ public partial class BeatKeeper : Node
 		}
 		if(_soundtrack.HasSongEnded())
 		{
-			OnSongEnded?.Invoke(_averageBPM, _totalCombo, _totalNotes, _hightestStreak, _colorArrowsHit);
+			OnSongEnded?.Invoke(_averageBPM, _totalCombo, _totalNotes, _hightestStreak, _colorArrowsHit, _accuracyCounts);
 			Rolling = false;
 		}
 		_arrowManager.UpdateActiveArrows(_soundtrack.MetronomeDelta);
@@ -194,6 +195,7 @@ public partial class BeatKeeper : Node
 		for(int i = 0; i < 3; i++)
 		{
 			_colorArrowsHit[i] = 0;
+			_accuracyCounts[i] = 0;
 		}
 	}
 
@@ -340,6 +342,7 @@ public partial class BeatKeeper : Node
 		OnSequenceNoteCountUpdated?.Invoke(DifficultyLevel);
 		
 		_colorArrowsHit[noteCountIncrement + 1]++;
+		_accuracyCounts[accuracy]++;
 		OnShowFeedback?.Invoke(accuracy);
 	}
 
