@@ -206,7 +206,7 @@ public partial class MeltyMidiPlayer : AudioStreamPlayer
 			_lastBarTimeStamp += _barDuration;
 			_curBar++;
 			// if it's the end of the song, don't trigger event to generate new sequence
-			if(_looping || _curBar < _totalBars - 1)
+			if(_looping || _curBar < _totalBars)
 			{
 				OnBarStart?.Invoke(timeInThisBar - _barDuration);
 			}

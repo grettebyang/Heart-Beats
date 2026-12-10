@@ -3,8 +3,14 @@ using System;
 using Godot.Collections;
 using System.ComponentModel;
 
-public delegate void ArrowHit(int noteCountIncrement);
+public delegate void ArrowHit(int noteCountIncrement, int accuracy);
 
+public enum Accuracy
+{
+	OK,
+	GOOD,
+	PERFECT
+}
 
 public partial class ArrowManager : Node
 {
@@ -58,7 +64,17 @@ public partial class ArrowManager : Node
 				if(arrowIndex >= 0)
 				{
 					Arrow arrow = _arrowPool.Arrows[_indicesInUse[arrowIndex]];
-					OnArrowHit.Invoke((int)arrow.ArrowColor);
+					float distance = Math.Abs(BeatLine.Position.Y - arrow.Position.Y);
+					int accuracy = 0;
+					if(distance < 10)
+					{
+						accuracy = 2;
+					}
+					else if(distance < 20)
+					{
+						accuracy = 1;
+					}
+					OnArrowHit.Invoke((int)arrow.ArrowColor, accuracy);
 					arrow.ArrowHit();
 					_arrowPool.ReturnArrow(_indicesInUse[arrowIndex]);
 

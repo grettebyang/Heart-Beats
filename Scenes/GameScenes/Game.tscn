@@ -12,25 +12,26 @@
 _arrowManager = NodePath("../ArrowManager")
 
 [node name="MidiPlayer" parent="BeatKeeper" index="0" unique_id=244268949]
-MidiPath = "res://Assets/MIDIFiles/PossibleSong.mid"
+Speed = 25.815
 NoteFrequency = 0.5
 BPM = 90
 BeatsPerMeasure = 8
-_totalBars = 22
 
 [node name="ArrowManager" parent="." unique_id=2084076514 instance=ExtResource("2_yy40j")]
+ArrowSpeed = 300.0
 
 [node name="Hints" type="VBoxContainer" parent="ArrowManager/Hud" parent_id_path=PackedInt32Array(2084076514, 170940268) index="2" unique_id=1893901457]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -486.5
+offset_left = -493.0
 offset_top = -143.0
-offset_right = 486.5
-offset_bottom = 143.0
+offset_right = 493.0
+offset_bottom = 331.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -68,6 +69,22 @@ layout_mode = 2
 theme = ExtResource("4_uil18")
 theme_override_font_sizes/font_size = 48
 text = "   Increases Arrow Frequency"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="ArrowManager/Hud/Hints" unique_id=1829211302]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="ArrowManager/Hud/Hints/HBoxContainer4" unique_id=175664139]
+modulate = Color(0.3019608, 0.30980393, 1, 1)
+layout_mode = 2
+texture = ExtResource("5_n04qt")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="ArrowManager/Hud/Hints/HBoxContainer4" unique_id=1041698145]
+layout_mode = 2
+theme = ExtResource("4_uil18")
+theme_override_font_sizes/font_size = 48
+text = "   Neutral"
 
 [editable path="BeatKeeper"]
 [editable path="ArrowManager"]

@@ -10,6 +10,8 @@ public partial class Hud : Control
 	[Export] private DifficultyBar DifficultyBar;
 	[Export] private EndCard EndCard;
 	[Export] private Control GameCard;
+	[Export] private AnimationPlayer _animationPlayer;
+	[Export] private AccuracyFeedback _accuracyFeedback;
 
 	[Export] private PauseScreen PauseScreen;
 
@@ -40,6 +42,7 @@ public partial class Hud : Control
 		beatKeeper.OnBPMUpdated += UpdateBPMLabel;
 		beatKeeper.OnSequenceNoteCountUpdated += UpdateDifficultyBar;
 		beatKeeper.OnSongEnded += LevelEnd;
+		beatKeeper.OnShowFeedback += UpdateFeedbackLabel;
 		UpdateDifficultyBar(beatKeeper.DifficultyLevel);
 		UpdateBPMLabel(beatKeeper.BPM);
 	}
@@ -52,10 +55,12 @@ public partial class Hud : Control
 		}
     }
 
-	public void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak)
+	public void LevelEnd(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit)
 	{
+		_animationPlayer.Play("EndingCardAnimation");
+		
 		EndCard.ProcessMode = ProcessModeEnum.Always;
-		EndCard.SetEndCardValues(avgBPM, totalCombo, totalNotes, highestStreak);
+		EndCard.SetEndCardValues(avgBPM, totalCombo, totalNotes, highestStreak, colorArrowsHit);
 		GameCard.Visible = false;
 		EndCard.Visible = true;
 	}
@@ -72,7 +77,13 @@ public partial class Hud : Control
 		beatKeeper.OnStreakComboUpdated -= UpdateStreakComboLabel;
 		beatKeeper.OnBPMUpdated -= UpdateBPMLabel;
 		beatKeeper.OnSequenceNoteCountUpdated -= UpdateDifficultyBar;
+		beatKeeper.OnShowFeedback -= UpdateFeedbackLabel;
 		_gameManager.OnGamePaused -= PauseGame;
+	}
+
+	private void UpdateFeedbackLabel(int accuracy)
+	{
+		_accuracyFeedback.ShowFeedback(accuracy);
 	}
 
 	private void UpdateBPMLabel(int newBPM)

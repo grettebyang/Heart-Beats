@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://6mis1tuc7ev2" path="res://Assets/ImageFiles/Icons/whitesquare.jpg" id="3_1lis7"]
 [ext_resource type="Texture2D" uid="uid://ca3bvo1j51oxx" path="res://Assets/ImageFiles/Icons/whitecircle.png" id="4_sfvy8"]
 
-[node name="SwitchButtonTemplate" type="Button" unique_id=457099307 node_paths=PackedStringArray("OnImage", "OffImage", "HoverImage")]
+[node name="SwitchButtonTemplate" type="Button" unique_id=457099307 node_paths=PackedStringArray("OnImage", "OffImage", "ButtonText", "HoverImage")]
 self_modulate = Color(1, 1, 1, 0)
 offset_right = 453.0
 offset_bottom = 58.0
@@ -15,6 +15,9 @@ text = "Button"
 script = ExtResource("2_sfvy8")
 OnImage = NodePath("SwitchOn")
 OffImage = NodePath("SwitchOff")
+ButtonText = NodePath("Label")
+HoverTextColor = Color(0.3019608, 0.30980393, 1, 1)
+BaseTextColor = Color(1, 1, 1, 1)
 HoverImage = NodePath("Hover")
 
 [node name="Hover" type="TextureRect" parent="." unique_id=255956893]

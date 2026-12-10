@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://dax01eicuw3pa"]
+
+[ext_resource type="Script" uid="uid://b8plmx52nvonq" path="res://Scenes/GameScenes/Instructions.cs" id="1_ev7je"]
+[ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_ev7je"]
+[ext_resource type="Texture2D" uid="uid://dsrr3q441spvm" path="res://Assets/ImageFiles/Arrows/LeftArrow.png" id="4_ur3l3"]
+[ext_resource type="Texture2D" uid="uid://bxv6qan44jw1g" path="res://Assets/ImageFiles/Arrows/UpArrow.png" id="5_8ostc"]
+[ext_resource type="Texture2D" uid="uid://d2dbexbqg3nkg" path="res://Assets/ImageFiles/Arrows/DownArrow.png" id="5_g7moh"]
+[ext_resource type="Texture2D" uid="uid://bwun4f4fkr8xw" path="res://Assets/ImageFiles/Arrows/RightArrow.png" id="6_ev7je"]
+[ext_resource type="Texture2D" uid="uid://cdxyuqsc6fqrx" path="res://Assets/ImageFiles/Icons/Circle.png" id="7_g7moh"]
+
+[sub_resource type="Gradient" id="Gradient_g7moh"]
+colors = PackedColorArray(0, 0, 0, 0.49019608, 1, 1, 1, 0.49019608)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ev7je"]
+gradient = SubResource("Gradient_g7moh")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_8ostc"]
+colors = PackedColorArray(0.28235295, 0.7764706, 0.23529412, 1, 1, 0.33333334, 0.17254902, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2wl82"]
+gradient = SubResource("Gradient_8ostc")
+
+[node name="InstructionsScene" type="Node2D" unique_id=1764405999]
+script = ExtResource("1_ev7je")
+
+[node name="Hud" type="Control" parent="." unique_id=170940268]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HudLayer" type="CanvasLayer" parent="Hud" unique_id=117129123]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Hud/HudLayer" unique_id=692195989]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_ev7je")
+color = Color(1, 0.74509805, 0.49019608, 1)
+
+[node name="Hints" type="VBoxContainer" parent="Hud/HudLayer" unique_id=1893901457]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -714.5
+offset_top = -280.0
+offset_right = 714.5
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="ExplainColors" type="Label" parent="Hud/HudLayer/Hints" unique_id=1372093626]
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 40
+text = "different colored arrows change the difficulty:"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Hud/HudLayer/Hints" unique_id=975060645]
+custom_minimum_size = Vector2(0, 10.185)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Hud/HudLayer/Hints" unique_id=726296066]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Hud/HudLayer/Hints/HBoxContainer" unique_id=1879834137]
+custom_minimum_size = Vector2(220.76, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Hud/HudLayer/Hints/HBoxContainer" unique_id=223716568]
+modulate = Color(0.28235295, 0.7764706, 0.23529412, 1)
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+texture = ExtResource("5_8ostc")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Hud/HudLayer/Hints/HBoxContainer" unique_id=1240386496]
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 48
+text = "   Decreases Arrow Frequency"
+
+[node name="MarginContainer2" type="MarginContainer" parent="Hud/HudLayer/Hints" unique_id=1692405171]
+custom_minimum_size = Vector2(0, 10.185)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Hud/HudLayer/Hints" unique_id=1038105181]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="Hud/HudLayer/Hints/HBoxContainer3" unique_id=1512869028]
+custom_minimum_size = Vector2(220.76, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Hud/HudLayer/Hints/HBoxContainer3" unique_id=2086018683]
+modulate = Color(1, 0.33333334, 0.17254902, 1)
+layout_mode = 2
+texture = ExtResource("5_8ostc")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Hud/HudLayer/Hints/HBoxContainer3" unique_id=549873298]
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 48
+text = "   Increases Arrow Frequency"
+
+[node name="MarginContainer3" type="MarginContainer" parent="Hud/HudLayer/Hints" unique_id=262057425]
+custom_minimum_size = Vector2(0, 10.185)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Hud/HudLayer/Hints" unique_id=1829211302]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer3" type="MarginContainer" parent="Hud/HudLayer/Hints/HBoxContainer4" unique_id=1452974132]
+custom_minimum_size = Vector2(220.76, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Hud/HudLayer/Hints/HBoxContainer4" unique_id=175664139]
+modulate = Color(0.3019608, 0.30980393, 1, 1)
+layout_mode = 2
+texture = ExtResource("5_8ostc")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="Hud/HudLayer/Hints/HBoxContainer4" unique_id=1041698145]
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 48
+text = "   No effect on arrow frequency"
+
+[node name="Confirm" type="HBoxContainer" parent="Hud/HudLayer" unique_id=393264888]
+modulate = Color(0.3019608, 0.30980393, 1, 1)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -314.0
+offset_top = -186.78497
+offset_right = 314.0
+offset_bottom = -109.78546
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 3
+theme = ExtResource("4_ev7je")
+alignment = 1
+
+[node name="Label" type="Label" parent="Hud/HudLayer/Confirm" unique_id=1396501696]
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 64
+text = "Press  "
+
+[node name="TextureRect" type="TextureRect" parent="Hud/HudLayer/Confirm" unique_id=1734355241]
+layout_mode = 2
+texture = ExtResource("7_g7moh")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="Hud/HudLayer/Confirm" unique_id=1836096233]
+layout_mode = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 64
+text = "  to begin"
+
+[node name="BeatLine" type="Area2D" parent="." unique_id=1061623683]
+position = Vector2(457.26, 138.615)
+
+[node name="LeftArrow" type="Sprite2D" parent="BeatLine" unique_id=220634472]
+modulate = Color(1.2328587, 1.2328587, 1.2328587, 1)
+position = Vector2(-252, 0)
+texture = ExtResource("4_ur3l3")
+
+[node name="DownArrow" type="Sprite2D" parent="BeatLine" unique_id=369128837]
+position = Vector2(-84, 0)
+texture = ExtResource("5_g7moh")
+
+[node name="UpArrow" type="Sprite2D" parent="BeatLine" unique_id=1615533957]
+position = Vector2(84, 0)
+texture = ExtResource("5_8ostc")
+
+[node name="RightArrow" type="Sprite2D" parent="BeatLine" unique_id=1871983948]
+position = Vector2(252, 0)
+texture = ExtResource("6_ev7je")
+
+[node name="DifficultyMeter" type="Control" parent="BeatLine" unique_id=1880513272]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Diffuculty" type="TextureProgressBar" parent="BeatLine/DifficultyMeter" unique_id=985316040]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -365.26
+offset_top = -128.615
+offset_right = 334.74
+offset_bottom = -82.615005
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("4_ev7je")
+step = 0.1
+value = 71.1
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_ev7je")
+texture_progress = SubResource("GradientTexture2D_2wl82")
+
+[node name="Label" type="Label" parent="BeatLine/DifficultyMeter" unique_id=1118625950]
+z_index = 1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.76001
+offset_top = -148.615
+offset_right = 96.23999
+offset_bottom = -102.615005
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 34
+text = "Difficulty"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="BeatLine/DifficultyMeter" unique_id=1987552083]
+z_index = 1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 400.74002
+offset_top = -147.615
+offset_right = 1482.0325
+offset_bottom = 45.384995
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_ev7je")
+theme_override_font_sizes/font_size = 40
+text = "Your difficulty meter indicates 
+arrow frequency (how close together 
+arrows will spawn)"

@@ -18,7 +18,7 @@ script = ExtResource("1_kf7yq")
 Arrows = [NodePath("LeftArrow"), NodePath("DownArrow"), NodePath("UpArrow"), NodePath("RightArrow")]
 _upScale = Vector2(1.2, 1.2)
 _baseScale = Vector2(1, 1)
-_flashColor = Color(1.5720325, 1.5720325, 1.5720325, 1)
+_flashColor = Color(18.892157, 18.892157, 5.7219377, 1)
 _baseColor = Color(1, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=896547059]

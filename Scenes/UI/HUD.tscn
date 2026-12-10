@@ -7,24 +7,85 @@
 [ext_resource type="Script" uid="uid://luk37pde3fcp" path="res://Scripts/UI/Elements/UICounter.cs" id="5_eebq5"]
 [ext_resource type="Script" uid="uid://bgrwpee0xu6sy" path="res://Scripts/UI/Elements/DifficultyBar.cs" id="6_18ujm"]
 [ext_resource type="Script" uid="uid://c2ydxd3httdnq" path="res://Scripts/UI/Menus/EndCard.cs" id="7_jt2rc"]
+[ext_resource type="Script" uid="uid://drkhhi3wlyvbq" path="res://Scenes/UI/AccuracyFeedback.cs" id="7_yenib"]
 [ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="8_i4i0y"]
 [ext_resource type="Script" uid="uid://cwy0itdycho7b" path="res://Scripts/UI/Menus/PauseScreen.cs" id="8_pd044"]
 
-[sub_resource type="Gradient" id="Gradient_md4fy"]
+[sub_resource type="Gradient" id="Gradient_i4i0y"]
 colors = PackedColorArray(0, 0, 0, 0.49019608, 1, 1, 1, 0.49019608)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_g1p33"]
-gradient = SubResource("Gradient_md4fy")
+gradient = SubResource("Gradient_i4i0y")
 fill_to = Vector2(1, 1)
 
-[sub_resource type="Gradient" id="Gradient_2ptjp"]
+[sub_resource type="Gradient" id="Gradient_yenib"]
 colors = PackedColorArray(0.28235295, 0.7764706, 0.23529412, 1, 1, 0.33333334, 0.17254902, 1)
 metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_6qtjh"]
-gradient = SubResource("Gradient_2ptjp")
+gradient = SubResource("Gradient_yenib")
 
-[node name="Hud" type="Control" unique_id=170940268 node_paths=PackedStringArray("BPMLabel", "TotalNotesLabel", "TotalComboLabel", "StreakComboLabel", "DifficultyBar", "EndCard", "GameCard", "PauseScreen")]
+[sub_resource type="Animation" id="Animation_i4i0y"]
+resource_name = "EndingCardAnimation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HudLayer/EndCard:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HudLayer/EndCard:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.13333334, 0.2, 0.2667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 3.141592653589793, 6.283185307179586, -3.141592653589793, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_yenib"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HudLayer/EndCard:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HudLayer/EndCard:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pydgx"]
+_data = {
+&"EndingCardAnimation": SubResource("Animation_i4i0y"),
+&"RESET": SubResource("Animation_yenib")
+}
+
+[node name="Hud" type="Control" unique_id=170940268 node_paths=PackedStringArray("BPMLabel", "TotalNotesLabel", "TotalComboLabel", "StreakComboLabel", "DifficultyBar", "EndCard", "GameCard", "_animationPlayer", "_accuracyFeedback", "PauseScreen")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,6 +100,8 @@ StreakComboLabel = NodePath("HudLayer/GameCard/StreakComboWrapper")
 DifficultyBar = NodePath("HudLayer/DifficultyMeter/Diffuculty")
 EndCard = NodePath("HudLayer/EndCard")
 GameCard = NodePath("HudLayer/GameCard")
+_animationPlayer = NodePath("AnimationPlayer")
+_accuracyFeedback = NodePath("HudLayer/AccuracyFeedback")
 PauseScreen = NodePath("PauseLayer/Pause")
 
 [node name="HudLayer" type="CanvasLayer" parent="." unique_id=117129123]
@@ -212,6 +275,23 @@ text = "Difficulty"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="AccuracyFeedback" type="Label" parent="HudLayer" unique_id=703255067]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -71.5
+offset_top = 67.42
+offset_right = 71.5
+offset_bottom = 133.42001
+grow_horizontal = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "ok"
+horizontal_alignment = 1
+script = ExtResource("7_yenib")
+_baseColor = Color(1, 1, 1, 1)
+
 [node name="EndCard" type="VBoxContainer" parent="HudLayer" unique_id=457922643 node_paths=PackedStringArray("AverageBPMLabel", "TotalNotesLabel", "TotalComboLabel", "HighestStreakLabel", "_focusButton")]
 process_mode = 4
 visible = false
@@ -221,12 +301,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -264.5
-offset_top = -192.75
-offset_right = 264.5
-offset_bottom = 192.75
+offset_left = -351.5
+offset_top = -303.5
+offset_right = 351.5
+offset_bottom = 303.5
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("7_jt2rc")
 AverageBPMLabel = NodePath("BPM/Counter")
 TotalNotesLabel = NodePath("TotalCombo/TotalNotesCounter")
@@ -289,6 +370,54 @@ theme_override_font_sizes/font_size = 50
 text = "Highest Streak: "
 
 [node name="Counter" type="Label" parent="HudLayer/EndCard/StreakCombo" unique_id=138455514]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="RedArrows" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=518701021]
+layout_mode = 2
+alignment = 1
+
+[node name="ArrowsCounter" type="Label" parent="HudLayer/EndCard/RedArrows" unique_id=1874297418]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Red Arrows Hit: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/RedArrows" unique_id=1550102237]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="GreenArrows" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=1091870753]
+layout_mode = 2
+alignment = 1
+
+[node name="ArrowsCounter" type="Label" parent="HudLayer/EndCard/GreenArrows" unique_id=1305793228]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Green Arrows Hit: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/GreenArrows" unique_id=1381947911]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "0"
+
+[node name="BlueArrows" type="HBoxContainer" parent="HudLayer/EndCard" unique_id=775688897]
+layout_mode = 2
+alignment = 1
+
+[node name="ArrowsCounter" type="Label" parent="HudLayer/EndCard/BlueArrows" unique_id=97728726]
+layout_mode = 2
+theme = ExtResource("2_i4i0y")
+theme_override_font_sizes/font_size = 50
+text = "Blue Arrows Hit: "
+
+[node name="Counter" type="Label" parent="HudLayer/EndCard/BlueArrows" unique_id=548883352]
 layout_mode = 2
 theme = ExtResource("2_i4i0y")
 theme_override_font_sizes/font_size = 50
@@ -367,6 +496,9 @@ focus_neighbor_bottom = NodePath("../Resume")
 
 [node name="Label" parent="PauseLayer/Pause/MainMenu" index="2" unique_id=567648854]
 text = "Main Menu"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1149466107]
+libraries/ = SubResource("AnimationLibrary_pydgx")
 
 [connection signal="pressed" from="HudLayer/EndCard/Retry" to="." method="RetryButtonPressed"]
 [connection signal="pressed" from="HudLayer/EndCard/Return" to="." method="ReturnButtonPressed"]

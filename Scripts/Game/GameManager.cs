@@ -34,6 +34,7 @@ public partial class GameManager : Node
 	private Node _levelScene;
 	private string _mainMenuScene = "res://Scenes/GameScenes/MainMenu.tscn";
 	private string _mainLevelScene = "res://Scenes/GameScenes/Game.tscn";
+	private string _instructionsScene = "res://Scenes/GameScenes/Instructions.tscn";
 	private string _calibrationScene = "res://Scenes/GameScenes/RhythmCalibration.tscn";
     private string _settingsScene = "res://Scenes/GameScenes/Settings.tscn";
 
@@ -147,6 +148,11 @@ public partial class GameManager : Node
 		ReturnToMenu();
 	}
 
+	public void PlayGame()
+	{
+		GotoScene(_instructionsScene);
+	}
+
 	public void ReturnToMenu()
 	{
 		GotoScene(_mainMenuScene);
@@ -173,7 +179,7 @@ public partial class GameManager : Node
 		save.OptionsData.GetOptionsSave(ref Options);
 	}
 
-	public void SaveHighScore(int avgBPM, int totalCombo, int totalNotes, int highestStreak)
+	public void SaveHighScore(int avgBPM, int totalCombo, int totalNotes, int highestStreak, int[] colorArrowsHit)
 	{
 		// song has ended
 		GameInSession = false;

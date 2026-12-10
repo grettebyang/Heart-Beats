@@ -3,12 +3,16 @@
 [ext_resource type="Script" uid="uid://bbby81nbkcn72" path="res://Scripts/UI/Menus/MainMenu.cs" id="1_f3mrs"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="2_vd2p3"]
 [ext_resource type="Texture2D" uid="uid://cqx5hwtqxsq2n" path="res://Assets/ImageFiles/Icons/Heart.png" id="3_6dec5"]
+[ext_resource type="Script" uid="uid://glcuovtbv8yd" path="res://Scenes/GameScenes/HeartRatePulser.cs" id="4_6dec5"]
 [ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="4_vd2p3"]
 
-[node name="MainMenu" type="Node2D" unique_id=313350897 node_paths=PackedStringArray("_buttonsList", "_highScore")]
+[node name="MainMenu" type="Node2D" unique_id=313350897 node_paths=PackedStringArray("_buttonsList", "_highScore", "_heartRate", "_hypeRateSessionID", "_heartPulser")]
 script = ExtResource("1_f3mrs")
 _buttonsList = NodePath("CanvasLayer/Buttons")
 _highScore = NodePath("CanvasLayer/HBoxContainer/HighScoreCounter")
+_heartRate = NodePath("CanvasLayer/VBoxContainer/HeartRate/HeartRateValue")
+_hypeRateSessionID = NodePath("CanvasLayer/VBoxContainer/HypeRateSession/HypeRateSessionID")
+_heartPulser = NodePath("CanvasLayer/VBoxContainer/HeartRate/HeartIcon")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1933231127]
 
@@ -54,9 +58,9 @@ texture = ExtResource("3_6dec5")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -363.5
+offset_left = 139.60498
 offset_top = 38.32
-offset_right = 363.5
+offset_right = 866.6044
 offset_bottom = 174.32
 grow_horizontal = 2
 rotation = 0.0418879
@@ -76,18 +80,81 @@ theme = ExtResource("2_vd2p3")
 theme_override_font_sizes/font_size = 69
 horizontal_alignment = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1767329178]
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 1019.0
+offset_bottom = 104.0
+
+[node name="HypeRateSession" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=197176123]
+layout_mode = 2
+
+[node name="HeartRate" type="Label" parent="CanvasLayer/VBoxContainer/HypeRateSession" unique_id=821684674]
+layout_mode = 2
+theme = ExtResource("2_vd2p3")
+theme_override_font_sizes/font_size = 48
+text = "HypeRate Session ID: "
+horizontal_alignment = 1
+
+[node name="HypeRateSessionID" type="Label" parent="CanvasLayer/VBoxContainer/HypeRateSession" unique_id=763046563]
+layout_mode = 2
+theme = ExtResource("2_vd2p3")
+theme_override_font_sizes/font_size = 48
+text = "Not Connected!"
+horizontal_alignment = 1
+
+[node name="HeartRate" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=494805039]
+layout_mode = 2
+
+[node name="HeartRate" type="Label" parent="CanvasLayer/VBoxContainer/HeartRate" unique_id=1619649430]
+layout_mode = 2
+theme = ExtResource("2_vd2p3")
+theme_override_font_sizes/font_size = 48
+text = "Heart Rate: "
+horizontal_alignment = 1
+
+[node name="HeartRateValue" type="Label" parent="CanvasLayer/VBoxContainer/HeartRate" unique_id=867702692]
+layout_mode = 2
+theme = ExtResource("2_vd2p3")
+theme_override_font_sizes/font_size = 48
+text = "Less than three"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/HeartRate" unique_id=132694944]
+custom_minimum_size = Vector2(25.64, 0)
+layout_mode = 2
+
+[node name="HeartIcon" type="TextureRect" parent="CanvasLayer/VBoxContainer/HeartRate" unique_id=1309312289]
+process_mode = 4
+modulate = Color(1, 0.30980393, 0.3137255, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_vd2p3")
+texture = ExtResource("3_6dec5")
+expand_mode = 3
+stretch_mode = 4
+script = ExtResource("4_6dec5")
+
 [node name="Buttons" type="Control" parent="CanvasLayer" unique_id=714486170]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = -960.0
+offset_bottom = -540.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PlayButton" parent="CanvasLayer/Buttons" unique_id=457099307 instance=ExtResource("4_vd2p3")]
 layout_mode = 0
 offset_left = 770.0
 offset_top = 423.195
 offset_right = 1406.0
-offset_bottom = 521.1953
+offset_bottom = 521.19556
 rotation = 0.06981317
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../QuitButton")
@@ -101,7 +168,7 @@ layout_mode = 0
 offset_left = 527.0
 offset_top = 566.77
 offset_right = 1163.0
-offset_bottom = 664.77
+offset_bottom = 664.7702
 rotation = -0.06806784
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../PlayButton")
@@ -115,7 +182,7 @@ layout_mode = 0
 offset_left = 789.925
 offset_top = 695.21
 offset_right = 1425.9266
-offset_bottom = 793.21
+offset_bottom = 793.2102
 rotation = 0.034906585
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../RhythmCalibrationButton")
@@ -129,7 +196,7 @@ layout_mode = 0
 offset_left = 563.7
 offset_top = 829.0
 offset_right = 1199.698
-offset_bottom = 927.0
+offset_bottom = 927.0002
 rotation = -0.04712389
 pivot_offset_ratio = Vector2(0.5, 0.5)
 focus_neighbor_top = NodePath("../Options")
