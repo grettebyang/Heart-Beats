@@ -49,6 +49,11 @@ public partial class GameManager : Node
 	public event PauseGame OnGamePaused;
 	public event Notify OnGameEnded;
 
+
+	// Debug mode
+	public bool DebugMode = false;
+	public String DebugInputPrefix = "";
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -67,9 +72,22 @@ public partial class GameManager : Node
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		if(GameInSession && Input.IsActionJustPressed("Start"))
+		if(GameInSession && Input.IsActionJustPressed(DebugInputPrefix + "Start"))
 		{
 			TogglePause(!Paused);
+		}
+
+		if(Input.IsActionJustPressed("Toggle_Debug_Mode"))
+		{
+			DebugMode = !DebugMode;
+			if(DebugMode)
+			{
+				DebugInputPrefix = "Debug_";
+			}
+			else
+			{
+				DebugInputPrefix = "";
+			}
 		}
 
 		if(!_hypeRateConnected)

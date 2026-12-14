@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dax01eicuw3pa"]
 
-[ext_resource type="Script" uid="uid://b8plmx52nvonq" path="res://Scenes/GameScenes/Instructions.cs" id="1_ev7je"]
+[ext_resource type="Script" uid="uid://b8plmx52nvonq" path="res://Scripts/UI/Menus/Instructions.cs" id="1_ev7je"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_ev7je"]
 [ext_resource type="Texture2D" uid="uid://dsrr3q441spvm" path="res://Assets/ImageFiles/Arrows/LeftArrow.png" id="4_ur3l3"]
 [ext_resource type="Texture2D" uid="uid://bxv6qan44jw1g" path="res://Assets/ImageFiles/Arrows/UpArrow.png" id="5_8ostc"]

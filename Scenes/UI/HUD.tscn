@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://luk37pde3fcp" path="res://Scripts/UI/Elements/UICounter.cs" id="5_eebq5"]
 [ext_resource type="Script" uid="uid://bgrwpee0xu6sy" path="res://Scripts/UI/Elements/DifficultyBar.cs" id="6_18ujm"]
 [ext_resource type="Script" uid="uid://c2ydxd3httdnq" path="res://Scripts/UI/Menus/EndCard.cs" id="7_jt2rc"]
-[ext_resource type="Script" uid="uid://drkhhi3wlyvbq" path="res://Scenes/UI/AccuracyFeedback.cs" id="7_yenib"]
+[ext_resource type="Script" uid="uid://drkhhi3wlyvbq" path="res://Scripts/UI/Elements/AccuracyFeedback.cs" id="7_yenib"]
 [ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="8_i4i0y"]
 [ext_resource type="Script" uid="uid://cwy0itdycho7b" path="res://Scripts/UI/Menus/PauseScreen.cs" id="8_pd044"]
 

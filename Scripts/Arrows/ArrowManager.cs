@@ -41,6 +41,7 @@ public partial class ArrowManager : Node
 	//Dependencies
 	[Export] private BeatLine BeatLine;
 	[Export] private float ArrowSpeed = 5.0f;
+	private GameManager _gameManager;
 
 	public void UpdateActiveArrows(float metronomeDelta)
 	{
@@ -97,12 +98,12 @@ public partial class ArrowManager : Node
 	{
 		for(int i = 0; i < 4; i++)
 		{
-			DirectionButtonsPressed[i] = Input.IsActionJustPressed(DirectionalInputMappings[i]);
+			DirectionButtonsPressed[i] = Input.IsActionJustPressed(_gameManager.DebugInputPrefix + DirectionalInputMappings[i]);
 			if(DirectionButtonsPressed[i])
 			{
 				BeatLine.ScaleArrow(i, true);
 			}
-			else if(Input.IsActionJustReleased(DirectionalInputMappings[i]))
+			else if(Input.IsActionJustReleased(_gameManager.DebugInputPrefix + DirectionalInputMappings[i]))
 			{
 				BeatLine.ScaleArrow(i, false);
 			}
@@ -169,6 +170,7 @@ public partial class ArrowManager : Node
 	{
 		Instance = this;
 		_arrowPool = ArrowPool.Instance;
+		_gameManager = GameManager.Instance;
 		//_arrowPool.GameStart(_maxArrows);
 		
 		_indicesInUse = new int[_maxArrows];

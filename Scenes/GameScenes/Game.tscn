@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://btykdk64o4uus" path="res://Scenes/Singletons/BeatKeeper.tscn" id="1_od8wu"]
 [ext_resource type="PackedScene" uid="uid://sn4yfiipyn4l" path="res://Scenes/Singletons/ArrowManager.tscn" id="2_yy40j"]
-[ext_resource type="Script" uid="uid://ll1jet6mg0cl" path="res://Scenes/GameScenes/UIFader.cs" id="3_m40qy"]
+[ext_resource type="Script" uid="uid://ll1jet6mg0cl" path="res://Scripts/UI/Elements/UIFader.cs" id="3_m40qy"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="4_uil18"]
 [ext_resource type="Texture2D" uid="uid://bxv6qan44jw1g" path="res://Assets/ImageFiles/Arrows/UpArrow.png" id="5_n04qt"]
 

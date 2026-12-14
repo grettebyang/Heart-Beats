@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bbby81nbkcn72" path="res://Scripts/UI/Menus/MainMenu.cs" id="1_f3mrs"]
 [ext_resource type="Theme" uid="uid://c8jpy7oa5ghqa" path="res://Assets/Themes/HeartBeatsTheme.tres" id="2_vd2p3"]
 [ext_resource type="Texture2D" uid="uid://cqx5hwtqxsq2n" path="res://Assets/ImageFiles/Icons/Heart.png" id="3_6dec5"]
-[ext_resource type="Script" uid="uid://glcuovtbv8yd" path="res://Scenes/GameScenes/HeartRatePulser.cs" id="4_6dec5"]
+[ext_resource type="Script" uid="uid://glcuovtbv8yd" path="res://Scripts/UI/Elements/HeartRatePulser.cs" id="4_6dec5"]
 [ext_resource type="PackedScene" uid="uid://belhg2adbw54c" path="res://Scenes/UI/ButtonTemplate.tscn" id="4_vd2p3"]
 
 [node name="MainMenu" type="Node2D" unique_id=313350897 node_paths=PackedStringArray("_buttonsList", "_highScore", "_heartRate", "_hypeRateSessionID", "_heartPulser")]
