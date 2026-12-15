@@ -41,6 +41,8 @@ size_flags_vertical = 3
 [node name="DoublesSwitch" parent="CanvasLayer/VBoxContainer" unique_id=457099307 instance=ExtResource("2_phsqf")]
 layout_mode = 2
 size_flags_vertical = 3
+HoverTextColor = Color(0, 0, 0, 0)
+BaseTextColor = Color(0, 0, 0, 0)
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/DoublesSwitch" index="3" unique_id=567648854]
 text = "Doubles"
@@ -48,6 +50,8 @@ text = "Doubles"
 [node name="OnlyLRArrows" parent="CanvasLayer/VBoxContainer" unique_id=1961513772 instance=ExtResource("2_phsqf")]
 layout_mode = 2
 size_flags_vertical = 3
+HoverTextColor = Color(0, 0, 0, 0)
+BaseTextColor = Color(0, 0, 0, 0)
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/OnlyLRArrows" index="3" unique_id=567648854]
 text = "Only Left/Right Arrows"
@@ -55,6 +59,8 @@ text = "Only Left/Right Arrows"
 [node name="DifficultyChangingArrows" parent="CanvasLayer/VBoxContainer" unique_id=1360023080 instance=ExtResource("2_phsqf")]
 layout_mode = 2
 size_flags_vertical = 3
+HoverTextColor = Color(0, 0, 0, 0)
+BaseTextColor = Color(0, 0, 0, 0)
 
 [node name="Label" parent="CanvasLayer/VBoxContainer/DifficultyChangingArrows" index="3" unique_id=567648854]
 text = "Constant Difficulty"

@@ -60,7 +60,7 @@ public partial class RhythmCalibrator : Node
 			OnBeat();
 		}
 
-		if(!_curBeatHit && Input.IsActionJustPressed("Up"))
+		if(!_curBeatHit && Input.IsActionJustPressed(_gameManager.DebugInputPrefix + "Up"))
 		{
 			_curBeatHit = true;
 			_curDifference += _clicktrack._calibratedPlaybackPosition;
